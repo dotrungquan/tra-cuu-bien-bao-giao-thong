@@ -161,7 +161,8 @@ img{max-width:100%}
   .gc-head h2{font-size:16px}
   .toolbar-inner{padding:0 16px}
   .page{padding:14px 16px 32px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .card{min-width:0}
   .card-img{height:88px}
   .card-img img{max-height:84px}
   .modal-backdrop{padding:16px 12px;align-items:center}
