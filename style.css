@@ -151,6 +151,17 @@ img{max-width:100%}
   .header-stats{gap:10px;margin-top:14px}
   .stat{padding:10px 12px}
   .stat-cap{font-size:10px;letter-spacing:1px}
+  .toolbar{padding:10px 0 4px}
+  .tabs{margin-bottom:10px}
+  .tab{padding:7px 10px;font-size:14px}
+  #search{height:44px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+  .shapes{flex-wrap:nowrap;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
+  .shapes::-webkit-scrollbar{display:none}
+  .shape-chip{flex:0 0 auto}
+  .result-count{margin:6px 2px 0}
   .toolbar-inner{padding:0 16px}
   .page{padding:14px 16px 32px}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
