@@ -101,6 +101,50 @@ img{max-width:100%}
 .footer-groups a{color:#cfe0f0;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px}
 .footer-groups a:hover{color:var(--yellow);border-color:var(--yellow)}
 .footer-note{margin:16px auto 0;max-width:720px;font-size:12px;font-weight:400;line-height:1.6;color:#9fb3c8}
+.footer-updated{margin:8px auto 0;max-width:720px;font-size:12px;line-height:1.6;color:#7d93a8}
+
+/* ---------- Tabs: biển báo / mức phạt theo lỗi ---------- */
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:9px 12px;border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ---------- Lọc theo hình dạng ---------- */
+.shapes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.shape-chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 12px 5px 8px;font-family:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.shape-chip:hover{border-color:var(--navy)}
+.shape-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.shape-chip .n{opacity:.75;font-size:12px;margin-left:2px}
+.shape-ico{width:20px;height:20px;flex:0 0 20px;display:block}
+
+/* ---------- Đã xem gần đây ---------- */
+.recent{margin-bottom:16px}
+.recent-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.recent-head span{font-weight:700;font-size:14px}
+#recentClear{border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;padding:2px 4px}
+.recent-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.recent-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-family:inherit;font-size:14px;font-weight:700;color:var(--red);cursor:pointer}
+.recent-chip:hover{border-color:#c3ccd6}
+.recent-chip img{width:30px;height:30px;object-fit:contain}
+
+/* ---------- Danh sách mức phạt theo lỗi ---------- */
+.fine-list{display:flex;flex-direction:column;gap:10px}
+.fine-item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:var(--ink)}
+.fine-item:hover{border-color:#c3ccd6;box-shadow:0 4px 14px rgba(10,31,51,.1)}
+.fine-item-img{flex:0 0 56px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#f1f2f4;border-radius:10px;padding:4px}
+.fine-item-img img{max-width:100%;max-height:100%;object-fit:contain}
+.fine-item-img .img-missing{width:48px;height:48px}
+.fine-item-body{min-width:0;flex:1}
+.fine-item-body span{display:block}
+.fine-item-code{font-weight:800;color:var(--red);font-size:14px}
+.fine-item-behavior{font-weight:700;font-size:15px;line-height:1.4;margin-top:1px}
+.fine-item-amount{color:var(--red);font-weight:800;font-size:15px;margin-top:3px}
+.fine-item-cite{color:var(--muted);font-size:12.5px;margin-top:2px}
+
+/* ---------- Nút chia sẻ trong popup ---------- */
+.modal-share{display:flex;gap:8px;margin-top:16px}
+.share-btn{flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.share-btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.share-btn.done{background:#2e7d32;border-color:#2e7d32;color:#fff}
 
 /* ---------- Mobile: bottom-sheet ---------- */
 @media (max-width:640px){
@@ -121,6 +165,8 @@ img{max-width:100%}
   .modal-code{font-size:23px}
   .modal-name{font-size:17px}
   .fine-label{flex-basis:96px}
+  .fine-item-img{flex-basis:48px;width:48px;height:48px}
+  .modal-share{flex-direction:column}
 }
 @media (max-width:380px){
   .header-art{flex-basis:118px}

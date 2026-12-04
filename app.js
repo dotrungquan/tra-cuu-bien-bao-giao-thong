@@ -5,11 +5,31 @@ const GROUPS = [{"id": "cam", "short": "Cấm", "badge": "Biển báo cấm", "c
 
 const $ = (s) => document.querySelector(s);
 const grid = $("#grid"), searchInput = $("#search"), suggestBox = $("#suggest"),
-      chipsBox = $("#chips"), resultCount = $("#resultCount"), emptyMsg = $("#empty"),
-      backdrop = $("#backdrop"), modal = $("#modal"), modalBody = $("#modalBody");
+      chipsBox = $("#chips"), shapesBox = $("#shapes"), resultCount = $("#resultCount"), emptyMsg = $("#empty"),
+      backdrop = $("#backdrop"), modal = $("#modal"), modalBody = $("#modalBody"),
+      recentSection = $("#recent"), recentRow = $("#recentRow"), fineList = $("#fineList");
 
 let activeGroup = "all";
+let activeShape = "all";
+let activeTab = "signs";
 let query = "";
+
+const SHAPES = [
+  {id: "all", label: "Mọi hình dạng", ico: ""},
+  {id: "tron-do", label: "Tròn đỏ", ico: '<svg class="shape-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#fff" stroke="#d32f2f" stroke-width="3"/></svg>'},
+  {id: "tam-giac", label: "Tam giác vàng", ico: '<svg class="shape-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18.5 17.5H1.5Z" fill="#f7c948" stroke="#d32f2f" stroke-width="1.6" stroke-linejoin="round"/></svg>'},
+  {id: "tron-xanh", label: "Tròn xanh", ico: '<svg class="shape-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#1565c0"/><path d="M10 5v10M6.5 11.5 10 8l3.5 3.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+  {id: "chu-nhat", label: "Chữ nhật", ico: '<svg class="shape-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="5" width="17" height="10" rx="1.5" fill="#1565c0"/><path d="M5 10h10M12 7l3 3-3 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+];
+
+function shapeOf(s) {
+  const c = s.code;
+  if (c.indexOf("DP") === 0) return "tron-xanh";
+  if (c.charAt(0) === "P") return "tron-do";
+  if (c.charAt(0) === "W") return "tam-giac";
+  if (c.charAt(0) === "R") return "tron-xanh";
+  return "chu-nhat";
+}
 
 const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const normCode = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -22,6 +42,7 @@ function signImg(s, cls) {
 
 function matchSign(s) {
   if (activeGroup !== "all" && s.group !== activeGroup) return false;
+  if (activeShape !== "all" && shapeOf(s) !== activeShape) return false;
   if (!query) return true;
   const q = norm(query), qc = normCode(query);
   return norm(s.name).includes(q) || norm(s.code).includes(q) ||
@@ -40,6 +61,16 @@ function renderChips() {
   chipsBox.innerHTML = html;
 }
 
+function renderShapes() {
+  let html = "";
+  for (const sh of SHAPES) {
+    const n = sh.id === "all" ? SIGNS.length : SIGNS.filter((s) => shapeOf(s) === sh.id).length;
+    html += '<button type="button" class="shape-chip' + (activeShape === sh.id ? " active" : "") +
+      '" data-shape="' + sh.id + '">' + sh.ico + esc(sh.label) + '<span class="n">' + n + "</span></button>";
+  }
+  shapesBox.innerHTML = html;
+}
+
 function renderGrid() {
   const list = SIGNS.filter(matchSign);
   grid.innerHTML = list.map((s) =>
@@ -49,7 +80,57 @@ function renderGrid() {
     '<div class="card-name">' + esc(s.name) + "</div></article>"
   ).join("");
   emptyMsg.hidden = list.length > 0;
+  emptyMsg.textContent = "Không tìm thấy biển báo nào khớp với tìm kiếm của bạn.";
   resultCount.textContent = "Hiển thị " + list.length + " / " + SIGNS.length + " biển";
+}
+
+function fineEntries() {
+  const out = [];
+  for (const s of SIGNS) {
+    if (s.fines === "none") continue;
+    for (const f of s.fines) out.push({sign: s, fine: f});
+  }
+  return out;
+}
+
+function renderFines() {
+  const q = norm(query);
+  const list = fineEntries().filter((e) => {
+    if (!q) return true;
+    const hay = norm(e.sign.code) + " " + norm(e.sign.name) + " " + norm(e.sign.behavior) + " " +
+                norm(e.fine.label) + " " + norm(e.fine.amount);
+    return hay.includes(q);
+  });
+  fineList.innerHTML = list.map((e) => {
+    const amount = esc(e.fine.amount) + (e.fine.points ? ", trừ " + e.fine.points + " điểm GPLX" : "");
+    return '<button type="button" class="fine-item" data-code="' + esc(e.sign.code) + '">' +
+      '<span class="fine-item-img">' + signImg(e.sign) + "</span>" +
+      '<span class="fine-item-body"><span class="fine-item-code">' + esc(e.sign.code) + " · " + esc(e.sign.name) + "</span>" +
+      '<span class="fine-item-behavior">' + esc(e.sign.behavior) + "</span>" +
+      '<span class="fine-item-amount">' + esc(e.fine.label) + ": " + amount + "</span>" +
+      '<span class="fine-item-cite">' + esc(e.fine.citation) + "</span></span></button>";
+  }).join("");
+  emptyMsg.hidden = list.length > 0;
+  emptyMsg.textContent = "Không tìm thấy lỗi vi phạm nào khớp với tìm kiếm của bạn.";
+  resultCount.textContent = "Hiển thị " + list.length + " / 361 mức phạt";
+}
+
+function setTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab").forEach((t) => {
+    const on = t.dataset.tab === tab;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const signs = tab === "signs";
+  chipsBox.style.display = signs ? "" : "none";
+  shapesBox.style.display = signs ? "" : "none";
+  grid.style.display = signs ? "" : "none";
+  fineList.hidden = signs;
+  suggestBox.hidden = true;
+  searchInput.placeholder = signs ? "Tìm theo mã biển (vd P.103a) hoặc tên biển…" :
+    "Tìm lỗi vi phạm (vd quá tốc độ, vượt đèn đỏ)…";
+  if (signs) { renderGrid(); renderRecent(); } else { renderFines(); }
 }
 
 function renderSuggest() {
@@ -80,6 +161,57 @@ function fineRowsHtml(s) {
   }).join("");
 }
 
+function signUrl(code) {
+  const url = new URL(location.href);
+  url.searchParams.set("bien", code);
+  return url.toString();
+}
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function copySignLink(code, btn) {
+  const url = signUrl(code);
+  const done = () => {
+    btn.textContent = "Đã sao chép link";
+    btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "Sao chép link biển này"; btn.classList.remove("done"); }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+  } else fallbackCopy(url, done);
+}
+
+const RECENT_KEY = "bienbao-recent";
+let recentList = loadRecent();
+
+function loadRecent() {
+  try {
+    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+    return Array.isArray(v) ? v.filter((c) => SIGNS.some((s) => s.code === c)).slice(0, 10) : [];
+  } catch (e) { return []; }
+}
+
+function saveRecent(code) {
+  recentList = [code].concat(recentList.filter((c) => c !== code)).slice(0, 10);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentList)); } catch (e) {}
+}
+
+function renderRecent() {
+  if (!recentList.length || activeTab !== "signs") { recentSection.hidden = true; recentRow.innerHTML = ""; return; }
+  recentSection.hidden = false;
+  recentRow.innerHTML = recentList.map((code) => {
+    const s = SIGNS.find((x) => x.code === code);
+    if (!s) return "";
+    return '<button type="button" class="recent-chip" data-code="' + esc(s.code) + '">' + signImg(s) + esc(s.code) + "</button>";
+  }).join("");
+}
+
 function openSign(code) {
   const s = SIGNS.find((x) => x.code === code);
   if (!s) return;
@@ -93,6 +225,8 @@ function openSign(code) {
     '<div class="sec-label">Mức phạt khi vi phạm</div>' +
     (s.fines === "none" ? "" : '<div class="behavior">' + esc(s.behavior) + "</div>") +
     fineRowsHtml(s) +
+    '<div class="modal-share"><button type="button" class="share-btn primary" id="shareCopy">Sao chép link biển này</button>' +
+    (navigator.share ? '<button type="button" class="share-btn" id="shareNative">Chia sẻ…</button>' : "") + "</div>" +
     '<div class="modal-divider"></div><div class="modal-cite">' + esc(s.citation) + "</div>";
   backdrop.hidden = false;
   document.body.style.overflow = "hidden";
@@ -100,6 +234,14 @@ function openSign(code) {
   const url = new URL(location.href);
   url.searchParams.set("bien", code);
   history.replaceState(null, "", url);
+  saveRecent(code);
+  renderRecent();
+  const copyBtn = $("#shareCopy");
+  if (copyBtn) copyBtn.addEventListener("click", () => copySignLink(code, copyBtn));
+  const nativeBtn = $("#shareNative");
+  if (nativeBtn) nativeBtn.addEventListener("click", () => {
+    navigator.share({title: "Biển " + s.code + " — " + s.name, text: "Biển " + s.code + " (" + s.name + ")", url: signUrl(code)}).catch(() => {});
+  });
 }
 
 function closeModal() {
@@ -131,20 +273,42 @@ chipsBox.addEventListener("click", (e) => {
   renderChips();
   renderGrid();
 });
+shapesBox.addEventListener("click", (e) => {
+  const chip = e.target.closest(".shape-chip");
+  if (!chip) return;
+  activeShape = chip.dataset.shape;
+  renderShapes();
+  renderGrid();
+});
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => setTab(t.dataset.tab)));
+fineList.addEventListener("click", (e) => {
+  const item = e.target.closest(".fine-item");
+  if (item) openSign(item.dataset.code);
+});
+recentRow.addEventListener("click", (e) => {
+  const b = e.target.closest(".recent-chip");
+  if (b) openSign(b.dataset.code);
+});
+$("#recentClear").addEventListener("click", () => {
+  recentList = [];
+  try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+  renderRecent();
+});
 document.querySelectorAll(".footer-groups a").forEach((a) => a.addEventListener("click", (e) => {
   e.preventDefault();
+  setTab("signs");
   const chip = document.querySelector('.chip[data-group="' + a.dataset.group + '"]');
   if (chip) chip.click();
   document.getElementById("toolbar").scrollIntoView({ behavior: "smooth" });
 }));
 searchInput.addEventListener("input", () => {
   query = searchInput.value.trim();
-  renderGrid();
+  if (activeTab === "signs") { renderGrid(); } else { renderFines(); }
   renderSuggest();
 });
 searchInput.addEventListener("focus", renderSuggest);
 searchInput.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { searchInput.value = ""; query = ""; renderGrid(); renderSuggest(); searchInput.blur(); }
+  if (e.key === "Escape") { searchInput.value = ""; query = ""; if (activeTab === "signs") { renderGrid(); } else { renderFines(); } renderSuggest(); searchInput.blur(); }
 });
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".search-wrap")) { suggestBox.hidden = true; }
@@ -156,7 +320,9 @@ document.addEventListener("keydown", (e) => {
 });
 
 renderChips();
+renderShapes();
 renderGrid();
+renderRecent();
 (function () {
   const code = new URLSearchParams(location.search).get("bien");
   if (code) openSign(code);
