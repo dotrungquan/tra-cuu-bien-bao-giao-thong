@@ -151,8 +151,7 @@ img{max-width:100%}
 .report-optional{color:var(--muted);font-weight:400}
 .report-modal textarea{width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.5;resize:vertical}
 .report-modal textarea:focus{outline:2px solid var(--red);outline-offset:-2px;border-color:var(--red)}
-.report-note{color:var(--muted);font-size:13px;line-height:1.5;margin:10px 0 14px}
-.report-actions{display:flex;gap:8px}
+.report-actions{display:flex;gap:8px;margin-top:14px}
 .report-success{text-align:center;padding:8px 4px 4px}
 .report-success-icon{font-size:40px;line-height:1}
 .report-success-text{font-size:17px;font-weight:800;margin:12px 0 6px}
