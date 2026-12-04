@@ -199,7 +199,71 @@ function copySignLink(code, btn) {
   } else fallbackCopy(url, done);
 }
 
+/* ---------- Đọc biển bằng giọng có sẵn của máy (Web Speech API) ---------- */
+let speakQueue = [];
+let speakBtn = null;
+
+function formatAmountForSpeech(t) {
+  return String(t).replace(/(\d{1,3}(?:\.\d{3})+)/g, (m) => {
+    const n = Number(m.replace(/\./g, ""));
+    if (n >= 1000000) {
+      const v = n / 1000000;
+      return (Number.isInteger(v) ? String(v) : String(Math.round(v * 10) / 10).replace(".", ",")) + " triệu";
+    }
+    if (n >= 1000) return String(n / 1000) + " nghìn";
+    return String(n);
+  }).replace(/\s–\s/g, " đến ");
+}
+
+function speakChunksFor(s) {
+  const code = s.code.replace(/\./g, " ");
+  const chunks = ["Biển " + code + ". " + s.name + ".", s.meaning];
+  if (s.fines !== "none") {
+    if (s.behavior) chunks.push(s.behavior);
+    for (const f of s.fines) {
+      let line = f.label + ": " + formatAmountForSpeech(f.amount);
+      if (f.points) line += ", " + f.points;
+      chunks.push(line);
+    }
+  }
+  return chunks.filter((c) => c && String(c).trim()).map((c) => String(c).replace(/GPLX/g, "giấy phép lái xe"));
+}
+
+function pickViVoice() {
+  const vs = speechSynthesis.getVoices();
+  return vs.find((v) => (v.lang || "").toLowerCase().startsWith("vi")) || null;
+}
+
+function stopSpeaking() {
+  speakQueue = [];
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (speakBtn) { speakBtn.innerHTML = "🔊 Nghe đọc"; speakBtn.classList.remove("speaking"); speakBtn = null; }
+}
+
+function speakNext() {
+  if (!speakQueue.length) { stopSpeaking(); return; }
+  const text = speakQueue.shift();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "vi-VN";
+  const v = pickViVoice();
+  if (v) u.voice = v;
+  u.onend = () => speakNext();
+  u.onerror = () => speakNext();
+  speechSynthesis.speak(u);
+}
+
+function toggleListen(s, btn) {
+  if (speakBtn === btn) { stopSpeaking(); return; }
+  stopSpeaking();
+  speakBtn = btn;
+  btn.innerHTML = "⏹ Dừng";
+  btn.classList.add("speaking");
+  speakQueue = speakChunksFor(s);
+  speakNext();
+}
+
 function openSign(code) {
+  stopSpeaking();
   const s = SIGNS.find((x) => x.code === code);
   if (!s) return;
   const g = GROUPS.find((x) => x.id === s.group);
@@ -207,7 +271,8 @@ function openSign(code) {
     '<div class="modal-head"><div class="modal-img">' + signImg(s) + "</div>" +
     '<div class="modal-title"><span class="badge" style="background:' + g.color + '">' + esc(g.badge) + "</span>" +
     '<div class="modal-code" id="modalCode">' + esc(s.code) + "</div>" +
-    '<div class="modal-name">' + esc(s.name) + "</div></div></div>" +
+    '<div class="modal-name">' + esc(s.name) + "</div>" +
+    '<button type="button" class="listen-btn" id="listenBtn">🔊 Nghe đọc</button></div></div>' +
     '<div class="sec-label">Ý nghĩa</div><div class="meaning">' + esc(s.meaning) + "</div>" +
     '<div class="sec-label">Mức phạt khi vi phạm</div>' +
     (s.fines === "none" ? "" : '<div class="behavior">' + esc(s.behavior) + "</div>") +
@@ -230,6 +295,11 @@ function openSign(code) {
   });
   const reportBtn = $("#reportBtn");
   if (reportBtn) reportBtn.addEventListener("click", () => openReport(s.code, s.name));
+  const listenBtn = $("#listenBtn");
+  if (listenBtn) {
+    if (!("speechSynthesis" in window)) { listenBtn.style.display = "none"; }
+    else listenBtn.addEventListener("click", () => toggleListen(s, listenBtn));
+  }
 }
 
 function openReport(code, name) {
@@ -246,6 +316,7 @@ function closeReport() {
 }
 
 function closeModal() {
+  stopSpeaking();
   backdrop.hidden = true;
   document.body.style.overflow = "";
   const url = new URL(location.href);
