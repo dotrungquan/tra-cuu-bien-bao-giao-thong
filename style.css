@@ -89,7 +89,9 @@ img{max-width:100%}
 .modal-cite{color:var(--muted);font-size:14px;line-height:1.55}
 
 /* ---------- Footer ---------- */
-.site-footer{background:var(--navy);color:#fff;text-align:center;font-weight:700;letter-spacing:1px;font-size:14px;padding:20px 16px}
+.site-footer{background:var(--navy);color:#fff;text-align:center;padding:20px 16px}
+.footer-brand{font-weight:700;letter-spacing:1px;font-size:14px}
+.footer-note{margin:10px auto 0;max-width:720px;font-size:12px;font-weight:400;line-height:1.6;color:#9fb3c8}
 
 /* ---------- Mobile: bottom-sheet ---------- */
 @media (max-width:640px){
