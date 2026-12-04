@@ -168,13 +168,16 @@ img{max-width:100%}
   .card-img{height:88px}
   .card-img img{max-height:84px}
   .modal-backdrop{padding:16px 12px;align-items:center}
-  .modal{max-width:520px;border-radius:18px;max-height:80vh;overflow-y:auto;padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
-  .modal-img{flex-basis:72px;width:72px;height:72px}
+  .modal{max-width:340px;border-radius:18px;max-height:72vh;overflow-y:auto;padding:14px 14px calc(12px + env(safe-area-inset-bottom))}
+  .modal-img{flex-basis:84px;width:84px;height:84px}
   .modal-code{font-size:21px}
   .modal-name{font-size:16px}
-  .fine-label{flex-basis:96px}
+  .modal-text{font-size:14px;line-height:1.6}
+  .fine-label{flex-basis:84px;font-size:14px}
   .sec-label{margin:12px 0 4px}
-  .fine-row{padding:9px 12px}
+  .fine-row{padding:8px 10px}
+  .fine-amount{font-size:15px}
+  .fine-cite{font-size:12px}
   .modal-share{margin-top:12px}
   .fine-item-img{flex-basis:48px;width:48px;height:48px}
   .modal-share{flex-direction:column}
