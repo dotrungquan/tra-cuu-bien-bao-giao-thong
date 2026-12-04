@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- R.122 "Dừng lại" (STOP) — vector redraw of the official sign.
+       Source photo: Wikimedia Commons "Vietnam road sign 122.jpg"
+       (no SVG version exists on Commons; geometry/text replicated 1:1). -->
+  <polygon points="943.5,683.7 683.7,943.5 316.3,943.5 56.5,683.7 56.5,316.3 316.3,56.5 683.7,56.5 943.5,316.3" fill="#ED2C17"/>
+  <polygon points="912.3,662.4 662.4,912.3 337.6,912.3 87.7,662.4 87.7,337.6 337.6,87.7 662.4,87.7 912.3,337.6" fill="none" stroke="#FFFFFF" stroke-width="16"/>
+  <text x="500" y="505" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="280" letter-spacing="8" fill="#FFFFFF">STOP</text>
+</svg>

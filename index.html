@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tra cứu biển báo giao thông kèm mức xử phạt 2026</title>
+<meta name="description" content="Tra cứu 284 biển báo giao thông kèm mức xử phạt khi vi phạm năm 2026 theo Nghị định 168/2024/NĐ-CP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='white' stroke='%23d32f2f' stroke-width='4'/%3E%3Cline x1='8' y1='8' x2='24' y2='24' stroke='%23d32f2f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-main">
+      <div class="header-title">
+        <h1>TRA CỨU BIỂN BÁO<br>GIAO THÔNG</h1>
+        <p class="header-sub">284 biển báo &bull; Kèm mức xử phạt khi vi phạm năm 2026</p>
+      </div>
+      <div class="header-count"><span class="big-num">284</span><span class="big-cap">biển báo</span></div>
+    </div>
+    <div class="road-line" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Tìm theo mã biển (vd P.103a) hoặc tên biển&hellip;" autocomplete="off" aria-label="Tìm biển báo">
+      <span class="search-icon" aria-hidden="true">&#128269;</span>
+      <div class="suggest" id="suggest" hidden></div>
+    </div>
+    <nav class="chips" id="chips" aria-label="Lọc theo nhóm biển"></nav>
+    <p class="result-count" id="resultCount"></p>
+  </div>
+</div>
+
+<main class="page">
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="empty" id="empty" hidden>Không tìm thấy biển báo nào khớp với tìm kiếm của bạn.</p>
+</main>
+
+<footer class="site-footer">2026 | TRA CỨU BIỂN BÁO GIAO THÔNG - MỨC PHẠT</footer>
+
+<div class="modal-backdrop" id="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalCode" id="modal">
+    <button class="modal-close" id="modalClose" aria-label="Đóng">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
