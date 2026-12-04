@@ -131,6 +131,12 @@ chipsBox.addEventListener("click", (e) => {
   renderChips();
   renderGrid();
 });
+document.querySelectorAll(".footer-groups a").forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  const chip = document.querySelector('.chip[data-group="' + a.dataset.group + '"]');
+  if (chip) chip.click();
+  document.getElementById("toolbar").scrollIntoView({ behavior: "smooth" });
+}));
 searchInput.addEventListener("input", () => {
   query = searchInput.value.trim();
   renderGrid();
