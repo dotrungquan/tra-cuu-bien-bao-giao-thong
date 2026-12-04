@@ -136,6 +136,29 @@ img{max-width:100%}
 .share-btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
 .share-btn.done{background:#2e7d32;border-color:#2e7d32;color:#fff}
 
+/* ---------- Nút + form báo cáo sai sót (demo, chưa gửi Telegram) ---------- */
+.report-btn{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.report-btn:hover{background:#f8fafc}
+.report-backdrop{z-index:200}
+.report-modal{max-width:420px}
+.report-title{font-size:19px;margin:0 28px 2px 0}
+.report-sign{color:var(--muted);font-size:14px;margin:0 0 14px}
+.report-field{border:0;padding:0;margin:0 0 12px}
+.report-field legend{font-size:14px;font-weight:700;margin-bottom:6px;padding:0}
+.report-option{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:10px;margin-bottom:6px;font-size:14px;cursor:pointer}
+.report-option input{accent-color:var(--red)}
+.report-field-label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.report-optional{color:var(--muted);font-weight:400}
+.report-modal textarea{width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.5;resize:vertical}
+.report-modal textarea:focus{outline:2px solid var(--red);outline-offset:-2px;border-color:var(--red)}
+.report-note{color:var(--muted);font-size:13px;line-height:1.5;margin:10px 0 14px}
+.report-actions{display:flex;gap:8px}
+.report-success{text-align:center;padding:8px 4px 4px}
+.report-success-icon{font-size:40px;line-height:1}
+.report-success-text{font-size:17px;font-weight:800;margin:12px 0 6px}
+.report-success-sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 16px}
+.report-success .share-btn{width:100%}
+
 /* ---------- Mobile: bottom-sheet ---------- */
 @media (max-width:640px){
   .header-inner{padding:16px 16px 0}
@@ -179,6 +202,7 @@ img{max-width:100%}
   .fine-amount{font-size:15px}
   .fine-cite{font-size:12px}
   .modal-share{margin-top:12px}
+  .report-title{font-size:17px}
   .fine-item-img{flex-basis:48px;width:48px;height:48px}
   .modal-share{flex-direction:column}
 }

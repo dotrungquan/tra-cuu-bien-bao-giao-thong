@@ -7,6 +7,7 @@ const $ = (s) => document.querySelector(s);
 const grid = $("#grid"), searchInput = $("#search"), suggestBox = $("#suggest"),
       chipsBox = $("#chips"), resultCount = $("#resultCount"), emptyMsg = $("#empty"),
       backdrop = $("#backdrop"), modal = $("#modal"), modalBody = $("#modalBody"),
+      reportBackdrop = $("#reportBackdrop"),
       fineList = $("#fineList"), groupCaption = $("#groupCaption");
 
 let activeGroup = "all";
@@ -213,6 +214,7 @@ function openSign(code) {
     fineRowsHtml(s) +
     '<div class="modal-share"><button type="button" class="share-btn primary" id="shareCopy">Sao chép link biển này</button>' +
     (navigator.share ? '<button type="button" class="share-btn" id="shareNative">Chia sẻ…</button>' : "") + "</div>" +
+    '<button type="button" class="report-btn" id="reportBtn">🚩 Báo cáo sai sót</button>' +
     '<div class="modal-divider"></div><div class="modal-cite">' + esc(s.citation) + "</div>";
   backdrop.hidden = false;
   document.body.style.overflow = "hidden";
@@ -226,6 +228,21 @@ function openSign(code) {
   if (nativeBtn) nativeBtn.addEventListener("click", () => {
     navigator.share({title: "Biển " + s.code + " — " + s.name, text: "Biển " + s.code + " (" + s.name + ")", url: signUrl(code)}).catch(() => {});
   });
+  const reportBtn = $("#reportBtn");
+  if (reportBtn) reportBtn.addEventListener("click", () => openReport(s.code, s.name));
+}
+
+function openReport(code, name) {
+  $("#reportCode").textContent = code;
+  $("#reportName").textContent = name;
+  $("#reportForm").hidden = false;
+  $("#reportSuccess").hidden = true;
+  $("#reportForm").reset();
+  reportBackdrop.hidden = false;
+}
+
+function closeReport() {
+  reportBackdrop.hidden = true;
 }
 
 function closeModal() {
@@ -276,7 +293,17 @@ document.addEventListener("click", (e) => {
 });
 $("#modalClose").addEventListener("click", closeModal);
 backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+$("#reportClose").addEventListener("click", closeReport);
+$("#reportCancel").addEventListener("click", closeReport);
+$("#reportDone").addEventListener("click", closeReport);
+reportBackdrop.addEventListener("click", (e) => { if (e.target === reportBackdrop) closeReport(); });
+$("#reportForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  $("#reportForm").hidden = true;
+  $("#reportSuccess").hidden = false;
+});
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !reportBackdrop.hidden) { closeReport(); return; }
   if (e.key === "Escape" && !backdrop.hidden) closeModal();
 });
 

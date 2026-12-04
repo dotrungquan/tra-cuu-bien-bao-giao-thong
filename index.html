@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Biển báo giao thông">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <header class="site-header">
@@ -99,6 +99,35 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalCode" id="modal">
     <button class="modal-close" id="modalClose" aria-label="Đóng">&times;</button>
     <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop report-backdrop" id="reportBackdrop" hidden>
+  <div class="modal report-modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle" id="reportModal">
+    <button class="modal-close" id="reportClose" aria-label="Đóng">&times;</button>
+    <form id="reportForm">
+      <h2 class="report-title" id="reportTitle">Báo cáo biển <span id="reportCode"></span></h2>
+      <p class="report-sign" id="reportName"></p>
+      <fieldset class="report-field">
+        <legend>Vấn đề bạn gặp phải</legend>
+        <label class="report-option"><input type="radio" name="reportType" value="sai" checked> Biển báo này sai</label>
+        <label class="report-option"><input type="radio" name="reportType" value="cu"> Thông tin mức phạt đã cũ</label>
+        <label class="report-option"><input type="radio" name="reportType" value="khac"> Lỗi khác</label>
+      </fieldset>
+      <label class="report-field-label" for="reportDetail">Mô tả chi tiết <span class="report-optional">(không bắt buộc)</span></label>
+      <textarea id="reportDetail" rows="3" placeholder="Ví dụ: biển này đã được thay bằng biển mới từ tháng 6/2026…"></textarea>
+      <p class="report-note">Báo cáo sẽ được chuyển về Telegram để đội ngũ kiểm tra lại thông tin.</p>
+      <div class="report-actions">
+        <button type="button" class="share-btn" id="reportCancel">Hủy</button>
+        <button type="submit" class="share-btn primary">Gửi báo cáo</button>
+      </div>
+    </form>
+    <div class="report-success" id="reportSuccess" hidden>
+      <div class="report-success-icon">✅</div>
+      <p class="report-success-text">Cảm ơn bạn đã góp ý!</p>
+      <p class="report-success-sub">Tính năng gửi báo cáo về Telegram đang được hoàn thiện, sẽ hoạt động trong thời gian tới.</p>
+      <button type="button" class="share-btn primary" id="reportDone">Đóng</button>
+    </div>
   </div>
 </div>
 
