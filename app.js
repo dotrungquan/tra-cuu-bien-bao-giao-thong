@@ -82,7 +82,7 @@ function renderCaption() {
   const onColor = c.color === "#e6a100" ? "#3f2d00" : "#fff";
   groupCaption.hidden = false;
   groupCaption.innerHTML =
-    '<div class="gc-bar" style="background:' + c.color + '"></div><div class="gc-body">' +
+    '<div class="gc-top" style="background:' + c.color + '"></div><div class="gc-body">' +
     '<div class="gc-head"><h2>' + esc(c.title) + '</h2><span class="gc-count" style="background:' + c.color + ";color:" + onColor + '">' + n + " biển</span></div>" +
     "<p>" + esc(c.text) + "</p></div>";
 }

@@ -107,8 +107,9 @@ img{max-width:100%}
 .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
 
 /* ---------- Chú thích nhóm (kèm màu) ---------- */
-.group-caption{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
-.gc-bar{flex:0 0 6px;border-radius:3px}
+.group-caption{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px rgba(10,31,51,.07)}
+.gc-top{height:6px}
+.gc-body{padding:14px 16px}
 .gc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .gc-head h2{font-size:17px;font-weight:800}
 .gc-count{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px}
@@ -171,7 +172,8 @@ img{max-width:100%}
   .groups-guide-row::-webkit-scrollbar{display:none}
   .guide-card{flex:0 0 250px;scroll-snap-align:start}
   .result-count{margin:6px 2px 0}
-  .group-caption{padding:12px 14px}
+  .group-caption{margin-bottom:14px}
+  .gc-body{padding:12px 14px}
   .gc-head h2{font-size:16px}
   .toolbar-inner{padding:0 16px}
   .page{padding:14px 16px 32px}
