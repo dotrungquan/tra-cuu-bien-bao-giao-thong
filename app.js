@@ -5,30 +5,28 @@ const GROUPS = [{"id": "cam", "short": "Cấm", "badge": "Biển báo cấm", "c
 
 const $ = (s) => document.querySelector(s);
 const grid = $("#grid"), searchInput = $("#search"), suggestBox = $("#suggest"),
-      chipsBox = $("#chips"), shapesBox = $("#shapes"), resultCount = $("#resultCount"), emptyMsg = $("#empty"),
+      chipsBox = $("#chips"), resultCount = $("#resultCount"), emptyMsg = $("#empty"),
       backdrop = $("#backdrop"), modal = $("#modal"), modalBody = $("#modalBody"),
-      fineList = $("#fineList");
+      fineList = $("#fineList"), guideSection = $("#groupsGuide"), guideRow = $("#guideRow");
 
 let activeGroup = "all";
 let activeShape = "all";
 let activeTab = "signs";
 let query = "";
 
-const SHAPES = [
-  {id: "all", label: "Mọi hình dạng", ico: ""},
-  {id: "tron-do", label: "Tròn đỏ", ico: '<svg class="shape-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#fff" stroke="#d32f2f" stroke-width="3"/></svg>'},
-  {id: "tam-giac", label: "Tam giác vàng", ico: '<svg class="shape-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18.5 17.5H1.5Z" fill="#f7c948" stroke="#d32f2f" stroke-width="1.6" stroke-linejoin="round"/></svg>'},
-  {id: "tron-xanh", label: "Tròn xanh", ico: '<svg class="shape-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#1565c0"/><path d="M10 5v10M6.5 11.5 10 8l3.5 3.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
-  {id: "chu-nhat", label: "Chữ nhật", ico: '<svg class="shape-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="5" width="17" height="10" rx="1.5" fill="#1565c0"/><path d="M5 10h10M12 7l3 3-3 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+const GROUPS_GUIDE = [
+  {id: "P", name: "Nhóm biển báo cấm", desc: "Hình tròn, viền đỏ, nền trắng (phần lớn). Biểu thị những điều không được phép thực hiện.", ex: "Ví dụ: Cấm đi ngược chiều, cấm rẽ trái, cấm vượt.", ico: '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#d32f2f" stroke-width="6"/></svg>'},
+  {id: "W", name: "Nhóm biển báo nguy hiểm và cảnh báo", desc: "Chủ yếu hình tam giác, viền đỏ, nền vàng. Cảnh báo nguy hiểm phía trước.", ex: "Ví dụ: Đường trơn, đường giao nhau, đường cong nguy hiểm.", ico: '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 41 38H3Z" fill="#f7c948" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/></svg>'},
+  {id: "R", name: "Nhóm biển báo hiệu lệnh", desc: "Chủ yếu hình tròn, nền xanh, hình vẽ trắng. Yêu cầu người tham gia giao thông bắt buộc chấp hành.", ex: "Ví dụ: Bắt buộc đi thẳng, rẽ phải, tốc độ tối thiểu.", ico: '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1565c0"/><path d="M22 10v24M14 26l8-8 8 8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+  {id: "I", name: "Nhóm biển báo chỉ dẫn", desc: "Chủ yếu hình vuông hoặc chữ nhật, nền xanh. Cung cấp thông tin, hướng dẫn giao thông.", ex: "Ví dụ: Bãi đỗ xe, đường một chiều, bệnh viện.", ico: '<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="4" width="36" height="36" rx="3" fill="#1565c0"/><path d="M14 22h16M28 15l7 7-7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+  {id: "S", name: "Nhóm biển phụ, biển viết bằng chữ", desc: "Thường hình chữ nhật, nền trắng, chữ hoặc hình màu đen. Bổ sung, giải thích ý nghĩa của biển báo chính.", ex: "Ví dụ: Khoảng cách, phạm vi tác dụng, thời gian áp dụng.", ico: '<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="10" width="38" height="24" rx="2" fill="#fff" stroke="#333" stroke-width="2.5"/><path d="M10 18h24M10 24h24M10 30h15" stroke="#333" stroke-width="2.5" stroke-linecap="round"/></svg>'},
 ];
 
-function shapeOf(s) {
-  const c = s.code;
-  if (c.indexOf("DP") === 0) return "tron-xanh";
-  if (c.charAt(0) === "P") return "tron-do";
-  if (c.charAt(0) === "W") return "tam-giac";
-  if (c.charAt(0) === "R") return "tron-xanh";
-  return "chu-nhat";
+function guideOf(code) {
+  if (code.indexOf("DP") === 0) return "P";
+  const p = (code.match(/^[A-Z]+/) || [""])[0];
+  if (p === "IE") return "I";
+  return p;
 }
 
 const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -42,7 +40,7 @@ function signImg(s, cls) {
 
 function matchSign(s) {
   if (activeGroup !== "all" && s.group !== activeGroup) return false;
-  if (activeShape !== "all" && shapeOf(s) !== activeShape) return false;
+  if (activeShape !== "all" && guideOf(s.code) !== activeShape) return false;
   if (!query) return true;
   const q = norm(query), qc = normCode(query);
   return norm(s.name).includes(q) || norm(s.code).includes(q) ||
@@ -61,14 +59,16 @@ function renderChips() {
   chipsBox.innerHTML = html;
 }
 
-function renderShapes() {
-  let html = "";
-  for (const sh of SHAPES) {
-    const n = sh.id === "all" ? SIGNS.length : SIGNS.filter((s) => shapeOf(s) === sh.id).length;
-    html += '<button type="button" class="shape-chip' + (activeShape === sh.id ? " active" : "") +
-      '" data-shape="' + sh.id + '">' + sh.ico + esc(sh.label) + '<span class="n">' + n + "</span></button>";
-  }
-  shapesBox.innerHTML = html;
+function renderGuide() {
+  guideRow.innerHTML = GROUPS_GUIDE.map((g) => {
+    const n = SIGNS.filter((s) => guideOf(s.code) === g.id).length;
+    return '<article class="guide-card' + (activeShape === g.id ? " active" : "") + '" data-guide="' + g.id + '" tabindex="0" role="button" aria-pressed="' + (activeShape === g.id) + '">' +
+      '<div class="guide-ico">' + g.ico + "</div>" +
+      "<h3>" + esc(g.name) + ' <span class="guide-code">(' + g.id + ")</span></h3>" +
+      '<p class="guide-desc">' + esc(g.desc) + "</p>" +
+      '<p class="guide-ex">' + esc(g.ex) + "</p>" +
+      '<div class="guide-count">' + n + " biển</div></article>";
+  }).join("");
 }
 
 function renderGrid() {
@@ -124,7 +124,7 @@ function setTab(tab) {
   });
   const signs = tab === "signs";
   chipsBox.style.display = signs ? "" : "none";
-  shapesBox.style.display = signs ? "" : "none";
+  guideSection.hidden = !signs;
   grid.style.display = signs ? "" : "none";
   fineList.hidden = signs;
   suggestBox.hidden = true;
@@ -246,11 +246,20 @@ chipsBox.addEventListener("click", (e) => {
   renderChips();
   renderGrid();
 });
-shapesBox.addEventListener("click", (e) => {
-  const chip = e.target.closest(".shape-chip");
-  if (!chip) return;
-  activeShape = chip.dataset.shape;
-  renderShapes();
+guideRow.addEventListener("click", (e) => {
+  const card = e.target.closest(".guide-card");
+  if (!card) return;
+  activeShape = activeShape === card.dataset.guide ? "all" : card.dataset.guide;
+  renderGuide();
+  renderGrid();
+});
+guideRow.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest(".guide-card");
+  if (!card) return;
+  e.preventDefault();
+  activeShape = activeShape === card.dataset.guide ? "all" : card.dataset.guide;
+  renderGuide();
   renderGrid();
 });
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => setTab(t.dataset.tab)));
@@ -277,7 +286,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 renderChips();
-renderShapes();
+renderGuide();
 renderGrid();
 (function () {
   const code = new URLSearchParams(location.search).get("bien");
