@@ -113,16 +113,6 @@ img{max-width:100%}
 .shape-chip .n{opacity:.75;font-size:12px;margin-left:2px}
 .shape-ico{width:20px;height:20px;flex:0 0 20px;display:block}
 
-/* ---------- Đã xem gần đây ---------- */
-.recent{margin-bottom:16px}
-.recent-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.recent-head span{font-weight:700;font-size:14px}
-#recentClear{border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;padding:2px 4px}
-.recent-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.recent-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-family:inherit;font-size:14px;font-weight:700;color:var(--red);cursor:pointer}
-.recent-chip:hover{border-color:#c3ccd6}
-.recent-chip img{width:30px;height:30px;object-fit:contain}
-
 /* ---------- Danh sách mức phạt theo lỗi ---------- */
 .fine-list{display:flex;flex-direction:column;gap:10px}
 .fine-item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:var(--ink)}

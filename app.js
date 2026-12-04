@@ -7,7 +7,7 @@ const $ = (s) => document.querySelector(s);
 const grid = $("#grid"), searchInput = $("#search"), suggestBox = $("#suggest"),
       chipsBox = $("#chips"), shapesBox = $("#shapes"), resultCount = $("#resultCount"), emptyMsg = $("#empty"),
       backdrop = $("#backdrop"), modal = $("#modal"), modalBody = $("#modalBody"),
-      recentSection = $("#recent"), recentRow = $("#recentRow"), fineList = $("#fineList");
+      fineList = $("#fineList");
 
 let activeGroup = "all";
 let activeShape = "all";
@@ -130,7 +130,7 @@ function setTab(tab) {
   suggestBox.hidden = true;
   searchInput.placeholder = signs ? "Tìm theo mã biển (vd P.103a) hoặc tên biển…" :
     "Tìm lỗi vi phạm (vd quá tốc độ, vượt đèn đỏ)…";
-  if (signs) { renderGrid(); renderRecent(); } else { renderFines(); }
+  if (signs) { renderGrid(); } else { renderFines(); }
 }
 
 function renderSuggest() {
@@ -187,31 +187,6 @@ function copySignLink(code, btn) {
   } else fallbackCopy(url, done);
 }
 
-const RECENT_KEY = "bienbao-recent";
-let recentList = loadRecent();
-
-function loadRecent() {
-  try {
-    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
-    return Array.isArray(v) ? v.filter((c) => SIGNS.some((s) => s.code === c)).slice(0, 10) : [];
-  } catch (e) { return []; }
-}
-
-function saveRecent(code) {
-  recentList = [code].concat(recentList.filter((c) => c !== code)).slice(0, 10);
-  try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentList)); } catch (e) {}
-}
-
-function renderRecent() {
-  if (!recentList.length || activeTab !== "signs") { recentSection.hidden = true; recentRow.innerHTML = ""; return; }
-  recentSection.hidden = false;
-  recentRow.innerHTML = recentList.map((code) => {
-    const s = SIGNS.find((x) => x.code === code);
-    if (!s) return "";
-    return '<button type="button" class="recent-chip" data-code="' + esc(s.code) + '">' + signImg(s) + esc(s.code) + "</button>";
-  }).join("");
-}
-
 function openSign(code) {
   const s = SIGNS.find((x) => x.code === code);
   if (!s) return;
@@ -234,8 +209,6 @@ function openSign(code) {
   const url = new URL(location.href);
   url.searchParams.set("bien", code);
   history.replaceState(null, "", url);
-  saveRecent(code);
-  renderRecent();
   const copyBtn = $("#shareCopy");
   if (copyBtn) copyBtn.addEventListener("click", () => copySignLink(code, copyBtn));
   const nativeBtn = $("#shareNative");
@@ -285,15 +258,6 @@ fineList.addEventListener("click", (e) => {
   const item = e.target.closest(".fine-item");
   if (item) openSign(item.dataset.code);
 });
-recentRow.addEventListener("click", (e) => {
-  const b = e.target.closest(".recent-chip");
-  if (b) openSign(b.dataset.code);
-});
-$("#recentClear").addEventListener("click", () => {
-  recentList = [];
-  try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
-  renderRecent();
-});
 searchInput.addEventListener("input", () => {
   query = searchInput.value.trim();
   if (activeTab === "signs") { renderGrid(); } else { renderFines(); }
@@ -315,7 +279,6 @@ document.addEventListener("keydown", (e) => {
 renderChips();
 renderShapes();
 renderGrid();
-renderRecent();
 (function () {
   const code = new URLSearchParams(location.search).get("bien");
   if (code) openSign(code);
