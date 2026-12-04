@@ -167,12 +167,15 @@ img{max-width:100%}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .card-img{height:88px}
   .card-img img{max-height:84px}
-  .modal-backdrop{padding:0;align-items:flex-end}
-  .modal{max-width:none;border-radius:18px 18px 0 0;border-bottom:0;max-height:88vh;overflow-y:auto;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
-  .modal-img{flex-basis:84px;width:84px;height:84px}
-  .modal-code{font-size:23px}
-  .modal-name{font-size:17px}
+  .modal-backdrop{padding:16px 12px;align-items:center}
+  .modal{max-width:520px;border-radius:18px;max-height:80vh;overflow-y:auto;padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
+  .modal-img{flex-basis:72px;width:72px;height:72px}
+  .modal-code{font-size:21px}
+  .modal-name{font-size:16px}
   .fine-label{flex-basis:96px}
+  .sec-label{margin:12px 0 4px}
+  .fine-row{padding:9px 12px}
+  .modal-share{margin-top:12px}
   .fine-item-img{flex-basis:48px;width:48px;height:48px}
   .modal-share{flex-direction:column}
 }
