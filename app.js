@@ -101,7 +101,7 @@ function renderFines() {
       '<span class="fine-item-img">' + signImg(e.sign) + "</span>" +
       '<span class="fine-item-body"><span class="fine-item-code">' + esc(e.sign.code) + " · " + esc(e.sign.name) + "</span>" +
       '<span class="fine-item-behavior">' + esc(e.sign.behavior) + "</span>" +
-      '<span class="fine-item-amount">' + esc(e.fine.label) + ": " + amount + "</span>" +
+      '<span class="fine-item-amount">' + vehicleIcon(e.fine.label) + esc(e.fine.label) + ": " + amount + "</span>" +
       '<span class="fine-item-cite">' + esc(e.fine.citation) + "</span></span></button>";
   }).join("");
   emptyMsg.hidden = list.length > 0;
@@ -143,13 +143,30 @@ function renderSuggest() {
   suggestBox.hidden = false;
 }
 
+const VEHICLE_ICONS = {
+  car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
+  motorbike: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17 9.5 10.5h4l2.2 3.5h2.8"/><path d="M15.7 14 17.8 8"/></svg>',
+  bicycle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 9 9.5h6l3.5 8"/><path d="M9 9.5 12.5 17.5M15 9.5l-2.5 8"/></svg>',
+  pedestrian: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.8" r="2.2"/><path d="M13 8.2v4.8l-2.8 5.5M13 13l3 2.8.3 3.7M13 9.2 9.8 12M13 9.2l3.2 2.3"/></svg>'
+};
+function vehicleIcon(label) {
+  const l = label || "";
+  if (/xe đạp|thô sơ/i.test(l)) return VEHICLE_ICONS.bicycle;
+  if (/xe máy/i.test(l)) return VEHICLE_ICONS.motorbike;
+  if (/đi bộ/i.test(l)) return VEHICLE_ICONS.pedestrian;
+  if (/ô tô/i.test(l)) return VEHICLE_ICONS.car;
+  return "";
+}
+
 function fineRowsHtml(s) {
   if (s.fines === "none") {
     return '<div class="fine-none">' + esc(s.behavior) + "</div>";
   }
   return s.fines.map((f) => {
     const amount = esc(f.amount) + (f.points ? ", trừ " + f.points + " điểm GPLX" : "");
-    return '<div class="fine-row"><div class="fine-label">' + esc(f.label) + '</div>' +
+    const icon = vehicleIcon(f.label);
+    return '<div class="fine-row"><div class="fine-label">' + esc(f.label) +
+      (icon ? '<span class="fine-icon">' + icon + "</span>" : "") + '</div>' +
       '<div class="fine-right"><div class="fine-amount">' + amount + '</div>' +
       '<div class="fine-cite">' + esc(f.citation) + "</div></div></div>";
   }).join("");

@@ -86,6 +86,9 @@ img{max-width:100%}
 .behavior{font-weight:700;font-size:15.5px;line-height:1.5;margin-top:2px}
 .fine-row{display:flex;gap:12px;background:var(--pink);border-radius:12px;padding:11px 14px;margin-top:8px}
 .fine-label{flex:0 0 118px;font-weight:700;font-size:14.5px;line-height:1.4}
+.fine-icon{display:block;margin-top:6px;color:#475569}
+.fine-icon svg{width:32px;height:32px;display:block}
+.fine-item-amount svg{width:16px;height:16px;vertical-align:-3px;margin-right:4px;color:#475569}
 .fine-right{min-width:0}
 .fine-amount{color:var(--red);font-weight:800;font-size:16px;line-height:1.4}
 .fine-cite{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
@@ -172,6 +175,7 @@ img{max-width:100%}
   .modal-name{font-size:16px}
   .modal-text{font-size:14px;line-height:1.6}
   .fine-label{flex-basis:84px;font-size:14px}
+  .fine-icon svg{width:28px;height:28px}
   .sec-label{margin:12px 0 4px}
   .fine-row{padding:8px 10px}
   .fine-amount{font-size:15px}
