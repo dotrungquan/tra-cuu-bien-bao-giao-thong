@@ -111,16 +111,16 @@ img{max-width:100%}
 .groups-guide-head h2{font-size:16px;font-weight:800}
 .groups-guide-head span{font-size:13px;color:var(--muted)}
 .groups-guide-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.guide-card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
-.guide-card:hover{border-color:var(--navy)}
-.guide-card.active{border-color:var(--navy);background:#eef2f7;box-shadow:0 2px 10px rgba(10,31,51,.12)}
+.guide-card{background:var(--gt,#fff);border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.guide-card:hover{border-color:var(--gc,var(--navy))}
+.guide-card.active{border-color:var(--gc,var(--navy));border-width:2px;box-shadow:0 2px 10px rgba(10,31,51,.12)}
 .guide-ico{width:44px;height:44px;margin-bottom:10px}
 .guide-ico svg{width:44px;height:44px;display:block}
 .guide-card h3{font-size:14.5px;line-height:1.35;margin-bottom:6px}
-.guide-code{color:var(--red)}
+.guide-code{color:var(--gc,var(--red))}
 .guide-desc{font-size:13px;line-height:1.55;color:var(--ink);margin-bottom:6px}
 .guide-ex{font-size:12.5px;line-height:1.5;color:var(--muted)}
-.guide-count{margin-top:10px;font-size:13px;font-weight:700;color:var(--red)}
+.guide-count{margin-top:10px;font-size:13px;font-weight:700;color:var(--gc,var(--red))}
 @media (max-width:1024px){.groups-guide-row{grid-template-columns:repeat(3,1fr)}}
 
 /* ---------- Danh sách mức phạt theo lỗi ---------- */
