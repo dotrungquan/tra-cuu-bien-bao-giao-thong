@@ -139,9 +139,9 @@ img{max-width:100%}
 @media (max-width:640px){
   .header-inner{padding:16px 16px 0}
   .header-main{gap:14px}
-  .header-art{flex-basis:110px}
+  .header-art{flex-basis:150px}
   .header-kicker{font-size:11px;background:none;border:0;padding:0;margin-bottom:8px;letter-spacing:1px}
-  .header-text h1{font-size:21px;line-height:1.15}
+  .header-text h1{font-size:19px;line-height:1.15}
   .header-sub{margin-top:6px;font-size:13px}
   .header-stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
   .stat{flex:none;max-width:none;background:none;border:0;border-radius:0;padding:0;display:flex;align-items:baseline;gap:6px}
@@ -181,8 +181,8 @@ img{max-width:100%}
   .modal-share{flex-direction:column}
 }
 @media (max-width:380px){
-  .header-art{flex-basis:96px}
-  .header-text h1{font-size:20px}
+  .header-art{flex-basis:120px}
+  .header-text h1{font-size:19px}
   .fine-row{flex-direction:column;gap:4px}
   .fine-label{flex-basis:auto}
 }
