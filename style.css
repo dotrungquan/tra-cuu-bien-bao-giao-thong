@@ -137,12 +137,17 @@ img{max-width:100%}
 
 /* ---------- Mobile: bottom-sheet ---------- */
 @media (max-width:640px){
-  .header-inner{padding:22px 16px 0}
-  .header-art{flex-basis:150px}
-  .header-kicker{font-size:11px;background:none;border:0;padding:0}
-  .header-stats{gap:10px;margin-top:14px}
-  .stat{padding:10px 12px}
-  .stat-cap{font-size:10px;letter-spacing:1px}
+  .header-inner{padding:16px 16px 0}
+  .header-main{gap:14px}
+  .header-art{flex-basis:96px}
+  .header-kicker{font-size:11px;background:none;border:0;padding:0;margin-bottom:8px;letter-spacing:1px}
+  .header-text h1{font-size:24px;line-height:1.15}
+  .header-sub{margin-top:6px;font-size:13px}
+  .header-stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+  .stat{flex:none;max-width:none;background:none;border:0;border-radius:0;padding:0;display:flex;align-items:baseline;gap:6px}
+  .stat-num{font-size:20px}
+  .stat-cap{font-size:12px;letter-spacing:.5px;text-transform:none;margin-top:0}
+  .road-line{margin-top:14px}
   .toolbar{padding:10px 0 4px}
   .tabs{margin-bottom:10px}
   .tab{padding:7px 10px;font-size:14px}
@@ -175,8 +180,8 @@ img{max-width:100%}
   .modal-share{flex-direction:column}
 }
 @media (max-width:380px){
-  .header-art{flex-basis:118px}
-  .header-kicker{letter-spacing:1px}
+  .header-art{flex-basis:84px}
+  .header-text h1{font-size:22px}
   .fine-row{flex-direction:column;gap:4px}
   .fine-label{flex-basis:auto}
 }
