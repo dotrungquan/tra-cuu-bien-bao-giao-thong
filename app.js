@@ -144,10 +144,10 @@ function renderSuggest() {
 }
 
 const VEHICLE_ICONS = {
-  car: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="7.5" rx="3" fill="#e53935" stroke="#1f2937" stroke-width="1.3"/><path d="M6.5 9.5 7.8 6c.3-.6.9-1 1.6-1h5.2c.7 0 1.3.4 1.6 1l1.3 3.5" fill="#e53935" stroke="#1f2937" stroke-width="1.3" stroke-linejoin="round"/><rect x="8.6" y="6.2" width="6.8" height="2.4" rx="1" fill="#bfdbfe"/><circle cx="7" cy="12.4" r="1.2" fill="#fef3c7"/><circle cx="17" cy="12.4" r="1.2" fill="#fef3c7"/><rect x="10.6" y="12" width="2.8" height="1.4" rx=".7" fill="#7f1d1d"/><circle cx="7" cy="17.5" r="2.3" fill="#1f2937"/><circle cx="7" cy="17.5" r="1" fill="#d1d5db"/><circle cx="17" cy="17.5" r="2.3" fill="#1f2937"/><circle cx="17" cy="17.5" r="1" fill="#d1d5db"/></svg>',
-  motorbike: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3.2" fill="#1f2937"/><circle cx="5.5" cy="17" r="1.2" fill="#d1d5db"/><circle cx="18.5" cy="17" r="3.2" fill="#1f2937"/><circle cx="18.5" cy="17" r="1.2" fill="#d1d5db"/><path d="M5.5 17 9.5 10.5h4l2.2 3.5h2.8" fill="none" stroke="#1565c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.7 14 17.8 8" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/></svg>',
-  bicycle: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5" fill="#1f2937"/><circle cx="5.5" cy="17.5" r="1.2" fill="#d1d5db"/><circle cx="18.5" cy="17.5" r="3.5" fill="#1f2937"/><circle cx="18.5" cy="17.5" r="1.2" fill="#d1d5db"/><path d="M5.5 17.5 9 9.5h6l3.5 8" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 9.5 12.5 17.5M15 9.5l-2.5 8" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9.5h2.5M15 9.5l1.8-2" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/></svg>',
-  pedestrian: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6" fill="#f6c89f"/><path d="M9.4 5a2.6 2.6 0 0 1 5.2 0z" fill="#263238"/><path d="M12 8.2v4.6" stroke="#f7c948" stroke-width="3.4" stroke-linecap="round"/><path d="M12 12.8 9.2 18.5M12 12.8l2.8 2.6.4 3.4" fill="none" stroke="#16283f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9.4 9 12M12 9.4l3 2.2" fill="none" stroke="#f7c948" stroke-width="2.6" stroke-linecap="round"/></svg>'
+  car: "🚘",
+  motorbike: "🛵",
+  bicycle: "🚲",
+  pedestrian: "🚶‍♂️"
 };
 function vehicleIcon(label) {
   const l = label || "";
