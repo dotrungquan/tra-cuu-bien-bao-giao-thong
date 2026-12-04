@@ -294,13 +294,6 @@ $("#recentClear").addEventListener("click", () => {
   try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
   renderRecent();
 });
-document.querySelectorAll(".footer-groups a").forEach((a) => a.addEventListener("click", (e) => {
-  e.preventDefault();
-  setTab("signs");
-  const chip = document.querySelector('.chip[data-group="' + a.dataset.group + '"]');
-  if (chip) chip.click();
-  document.getElementById("toolbar").scrollIntoView({ behavior: "smooth" });
-}));
 searchInput.addEventListener("input", () => {
   query = searchInput.value.trim();
   if (activeTab === "signs") { renderGrid(); } else { renderFines(); }

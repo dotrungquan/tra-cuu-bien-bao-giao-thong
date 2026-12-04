@@ -97,9 +97,6 @@ img{max-width:100%}
 .footer-road{height:10px;background:repeating-linear-gradient(90deg,rgba(247,201,72,.9) 0 16px,transparent 16px 32px);background-size:32px 3px;background-repeat:repeat-x;opacity:.85}
 .footer-inner{padding:22px 16px 26px}
 .footer-brand{font-weight:700;letter-spacing:1px;font-size:14px}
-.footer-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
-.footer-groups a{color:#cfe0f0;font-size:12.5px;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px}
-.footer-groups a:hover{color:var(--yellow);border-color:var(--yellow)}
 .footer-note{margin:16px auto 0;max-width:720px;font-size:12px;font-weight:400;line-height:1.6;color:#9fb3c8}
 .footer-updated{margin:8px auto 0;max-width:720px;font-size:12px;line-height:1.6;color:#7d93a8}
 
