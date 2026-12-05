@@ -170,15 +170,16 @@ img{max-width:100%}
 /* ---------- Footer ---------- */
 .site-footer{background:#081627;color:#fff;text-align:center}
 .footer-road{height:10px;background:repeating-linear-gradient(90deg,rgba(247,201,72,.9) 0 16px,transparent 16px 32px);background-size:32px 3px;background-repeat:repeat-x;opacity:.85}
-.footer-inner{padding:22px 16px 26px}
+.footer-inner{padding:28px 20px 30px}
 .footer-brand{font-weight:700;letter-spacing:1px;font-size:14px}
-.footer-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:920px;margin:20px auto 0;text-align:left}
+.footer-blocks{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:0 28px;max-width:1080px;margin:24px auto 0;text-align:left}
+.footer-block + .footer-block{border-left:1px solid rgba(255,255,255,.1);padding-left:28px}
 .footer-block h3{margin:0 0 6px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#facc15}
 .footer-block p{margin:0;font-size:12px;line-height:1.6;color:#9fb3c8}
 .footer-block p + p{margin-top:6px}
 .footer-block a{color:#c7d5e3}
-.footer-disclaimer{font-weight:700;color:#e2e8f0}
-.footer-credit{margin:14px auto 0;max-width:720px;font-size:13px;line-height:1.6;color:#c7d5e3}
+.footer-disclaimer{margin:24px auto 0;max-width:1080px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-weight:700;font-size:12.5px;line-height:1.6;color:#e2e8f0}
+.footer-credit{margin:12px auto 0;max-width:720px;font-size:13px;line-height:1.6;color:#c7d5e3}
 .footer-credit a{color:#facc15;font-weight:700;text-decoration:none}
 
 /* ---------- Tabs: biển báo / mức phạt theo lỗi ---------- */
@@ -296,7 +297,10 @@ img{max-width:100%}
   .fine-cite{font-size:12px}
   .modal-share{margin-top:12px}
   .report-title{font-size:17px}
-  .footer-blocks{grid-template-columns:1fr;gap:12px;text-align:center}
+  .footer-inner{padding:24px 20px 28px}
+  .footer-blocks{grid-template-columns:1fr;gap:0;text-align:left}
+  .footer-block + .footer-block{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:18px 0 0;margin-top:18px}
+  .footer-disclaimer{margin-top:20px}
   .fine-item-img{flex-basis:48px;width:48px;height:48px}
   .modal-share{flex-direction:column}
 }
