@@ -401,6 +401,13 @@ backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModa
 $("#reportClose").addEventListener("click", closeReport);
 $("#reportCancel").addEventListener("click", closeReport);
 reportBackdrop.addEventListener("click", (e) => { if (e.target === reportBackdrop) closeReport(); });
+function reportImgUrl() {
+  const im = document.querySelector("#modalBody img");
+  if (!im) return "";
+  const src = im.getAttribute("src") || "";
+  if (!src) return "";
+  return src.indexOf("http") === 0 ? src : location.origin + src;
+}
 $("#reportForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const type = (document.querySelector('input[name="reportType"]:checked') || {}).value || "khac";
@@ -415,7 +422,7 @@ $("#reportForm").addEventListener("submit", async (e) => {
     const r = await fetch("/api/report", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({code: code, type: type, detail: detail})
+      body: JSON.stringify({code: code, type: type, detail: detail, name: $("#reportName").textContent, img: reportImgUrl()})
     });
     if (!r.ok) throw new Error("api " + r.status);
     sent = true;
