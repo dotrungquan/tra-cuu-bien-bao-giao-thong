@@ -147,16 +147,9 @@ img{max-width:100%}
 
 /* ---------- Footer ---------- */
 .site-footer{background:#081627;color:#fff;text-align:center}
-.footer-road{position:relative;height:76px;background:#23272e;overflow:hidden}
-.footer-road::before{content:"";position:absolute;left:0;right:0;top:50%;margin-top:-2px;border-top:4px dashed #facc15}
-.footer-road::after{content:"";position:absolute;left:0;right:0;top:5px;bottom:5px;border-top:3px solid #e5e7eb;border-bottom:3px solid #e5e7eb}
-.road-car{position:absolute;font-size:30px;line-height:1;z-index:1}
-.road-car-a{top:8px;animation:drive-right 10s linear infinite}
-.road-car-b{top:40px;transform:scaleX(-1);animation:drive-left 13s linear infinite}
-@keyframes drive-right{from{left:-48px}to{left:100%}}
-@keyframes drive-left{from{right:-48px}to{right:100%}}
-@media (prefers-reduced-motion:reduce){.road-car{animation:none}.road-car-a{left:20%}.road-car-b{right:20%}}
+.footer-road{height:10px;background:repeating-linear-gradient(90deg,rgba(247,201,72,.9) 0 16px,transparent 16px 32px);background-size:32px 3px;background-repeat:repeat-x;opacity:.85}
 .footer-inner{padding:22px 16px 26px}
+.footer-brand{font-weight:700;letter-spacing:1px;font-size:14px}
 .footer-note{margin:16px auto 0;max-width:720px;font-size:12px;font-weight:400;line-height:1.6;color:#9fb3c8}
 .footer-updated{margin:8px auto 0;max-width:720px;font-size:12px;line-height:1.6;color:#7d93a8}
 .footer-updated a{color:#9fb3c8}
