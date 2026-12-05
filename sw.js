@@ -1,7 +1,7 @@
 // Service worker — cache app shell + ảnh/âm thanh để dùng offline sau lần mở đầu tiên.
 // Đổi SW_VERSION trong build.py khi sửa shell (index.html, app.js, data.json, style.css)
 // để mọi máy đã từng vào web cài bản cache mới.
-const SW_VERSION = "v1";
+const SW_VERSION = "v2";
 const SHELL_CACHE = "bienbao-shell-" + SW_VERSION;
 const MEDIA_CACHE = "bienbao-media-" + SW_VERSION;
 const SHELL_FILES = [

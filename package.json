@@ -1,0 +1,8 @@
+{
+  "name": "tra-cuu-bien-bao-giao-thong",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "nodemailer": "^10.6.3"
+  }
+}

@@ -2,7 +2,7 @@
 // Không sửa tay: cập nhật dữ liệu rồi chạy lại `python3 build.py`.
 let SIGNS = [];
 const GROUPS = [{"id": "cam", "short": "Cấm", "badge": "Biển báo cấm", "color": "#ef2b2b", "caption": "Hình tròn, viền đỏ, nền trắng (có biển nền xanh); biểu thị điều cấm. Mã DP là biển hết cấm."}, {"id": "canhbao", "short": "Cảnh báo", "badge": "Biển nguy hiểm và cảnh báo", "color": "#f5b301", "caption": "Phần lớn hình tam giác đều, viền đỏ, nền vàng; cảnh báo tình huống nguy hiểm có thể xảy ra."}, {"id": "hieulenh", "short": "Hiệu lệnh", "badge": "Biển hiệu lệnh", "color": "#1e88e5", "caption": "Phần lớn hình tròn, nền xanh lam, hình vẽ màu trắng; báo điều bắt buộc phải thi hành. Gồm cả biển mã R.E."}, {"id": "chidan", "short": "Chỉ dẫn", "badge": "Biển chỉ dẫn", "color": "#2196f3", "caption": "Hình vuông hoặc chữ nhật, nền xanh lam; chỉ dẫn hướng đi, địa điểm, những điều cần biết."}, {"id": "caotoc", "short": "Cao tốc", "badge": "Biển chỉ dẫn trên đường cao tốc", "color": "#34a853", "caption": "Nền xanh lá, chữ và hình màu trắng; chỉ dẫn lối vào, lối ra, khoảng cách, dịch vụ trên đường cao tốc."}, {"id": "bienphu", "short": "Biển phụ", "badge": "Biển phụ", "color": "#78909c", "caption": "Hình chữ nhật, đặt dưới biển chính để thuyết minh, bổ sung phạm vi, thời gian, loại xe…"}];
-const REPORT_EMAIL = ""; /* TODO: Quân điền email nhận báo cáo (vd lienhe@...). Để trống = mailto mở ra chưa có người nhận. */
+const REPORT_EMAIL = "dotrungquan.info@gmail.com"; /* Người nhận khi dùng mailto dự phòng (API Gmail chưa sẵn sàng). */
 
 const $ = (s) => document.querySelector(s);
 const grid = $("#grid"), searchInput = $("#search"), suggestBox = $("#suggest"),
@@ -15,17 +15,6 @@ let activeGroup = "all";
 let activeTab = "signs";
 let query = "";
 let activeVeh = "all";
-
-/* Biển yêu thích — lưu localStorage, khóa bienbao-fav (mảng mã biển). */
-let favs = new Set();
-try { favs = new Set(JSON.parse(localStorage.getItem("bienbao-fav") || "[]")); } catch (e) {}
-function saveFavs() { try { localStorage.setItem("bienbao-fav", JSON.stringify([...favs])); } catch (e) {} }
-function toggleFav(code) {
-  if (favs.has(code)) { favs.delete(code); } else { favs.add(code); }
-  saveFavs();
-  renderChips();
-  if (activeTab === "signs") renderGrid();
-}
 
 const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const normCode = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -40,8 +29,7 @@ function signImg(s, cls) {
 }
 
 function matchSign(s) {
-  if (activeGroup === "fav") { if (!favs.has(s.code)) return false; }
-  else if (activeGroup !== "all" && s.group !== activeGroup) return false;
+  if (activeGroup !== "all" && s.group !== activeGroup) return false;
   if (!query) return true;
   const q = norm(query), qc = normCode(query);
   return norm(s.name).includes(q) || norm(s.code).includes(q) ||
@@ -51,9 +39,7 @@ function matchSign(s) {
 function renderChips() {
   const total = SIGNS.length;
   let html = '<button class="chip' + (activeGroup === "all" ? " active" : "") +
-    '" data-group="all">Tất cả<span class="n">' + total + "</span></button>" +
-    '<button class="chip' + (activeGroup === "fav" ? " active" : "") +
-    '" data-group="fav" style="--cc:#e11d48">♥ Yêu thích<span class="n">' + favs.size + "</span></button>";
+    '" data-group="all">Tất cả<span class="n">' + total + "</span></button>";
   for (const g of GROUPS) {
     const n = SIGNS.filter((s) => s.group === g.id).length;
     html += '<button class="chip' + (activeGroup === g.id ? " active" : "") +
@@ -87,16 +73,14 @@ function renderGrid() {
   grid.innerHTML = list.map((s) => {
     const g = GROUPS.find((x) => x.id === s.group);
     const hasFine = s.fines !== "none";
-    const fav = favs.has(s.code);
     return '<article class="card" data-code="' + esc(s.code) + '" tabindex="0" role="button" aria-label="Biển ' + esc(s.code) + " " + esc(s.name) + '">' +
-    '<button type="button" class="fav-btn' + (fav ? " on" : "") + '" data-fav="' + esc(s.code) + '" aria-label="' + (fav ? "Bỏ yêu thích biển " : "Lưu yêu thích biển ") + esc(s.code) + '" aria-pressed="' + (fav ? "true" : "false") + '">' + (fav ? "♥" : "♡") + "</button>" +
     (hasFine ? '<span class="fine-badge">Có mức phạt</span>' : "") +
     '<div class="card-img">' + signImg(s) + "</div>" +
     '<div class="card-code" style="color:' + esc(g.color) + '">' + esc(s.code) + "</div>" +
     '<div class="card-name">' + esc(s.name) + "</div></article>";
   }).join("");
   emptyMsg.hidden = list.length > 0;
-  emptyMsg.textContent = activeGroup === "fav" && !list.length ? "Bạn chưa lưu biển yêu thích nào. Bấm ♡ trên thẻ biển để lưu lại." : "Không tìm thấy biển báo nào khớp với tìm kiếm của bạn.";
+  emptyMsg.textContent = "Không tìm thấy biển báo nào khớp với tìm kiếm của bạn.";
   resultCount.textContent = "Hiển thị " + list.length + " / " + SIGNS.length + " biển";
   renderCaption();
 }
@@ -315,7 +299,6 @@ function openSign(code) {
     confusableHtml(s) +
     '<div class="modal-share"><button type="button" class="share-btn primary" id="shareCopy">Sao chép link biển này</button>' +
     (navigator.share ? '<button type="button" class="share-btn" id="shareNative">Chia sẻ…</button>' : "") + "</div>" +
-    '<button type="button" class="share-btn" id="favBtn">' + (favs.has(s.code) ? "♥ Đã lưu yêu thích" : "♡ Lưu yêu thích") + "</button>" +
     '<button type="button" class="report-btn" id="reportBtn">🚩 Báo cáo sai sót</button>' +
     '<div class="modal-divider"></div><div class="modal-cite">' + esc(s.citation) + "</div>" +
     '<p class="modal-static"><a href="bien/' + signSlug(s) + '/">Trang riêng của biển ' + esc(s.code) + "</a></p>";
@@ -333,11 +316,6 @@ function openSign(code) {
   });
   const reportBtn = $("#reportBtn");
   if (reportBtn) reportBtn.addEventListener("click", () => openReport(s.code, s.name));
-  const favBtn = $("#favBtn");
-  if (favBtn) favBtn.addEventListener("click", () => {
-    toggleFav(s.code);
-    favBtn.textContent = favs.has(s.code) ? "♥ Đã lưu yêu thích" : "♡ Lưu yêu thích";
-  });
   modalBody.querySelectorAll(".confusable-links a").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     openSign(a.dataset.code);
@@ -354,6 +332,8 @@ function openReport(code, name) {
   $("#reportName").textContent = name;
   $("#reportMailNote").hidden = true;
   $("#reportForm").reset();
+  const sb = document.querySelector('#reportForm button[type="submit"]');
+  if (sb) sb.disabled = false;
   reportBackdrop.hidden = false;
 }
 
@@ -371,8 +351,6 @@ function closeModal() {
 }
 
 grid.addEventListener("click", (e) => {
-  const fav = e.target.closest(".fav-btn");
-  if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
   const card = e.target.closest(".card");
   if (card) openSign(card.dataset.code);
 });
@@ -423,25 +401,43 @@ backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModa
 $("#reportClose").addEventListener("click", closeReport);
 $("#reportCancel").addEventListener("click", closeReport);
 reportBackdrop.addEventListener("click", (e) => { if (e.target === reportBackdrop) closeReport(); });
-$("#reportForm").addEventListener("submit", (e) => {
+$("#reportForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  /* Chưa có backend: mở ứng dụng email của người dùng với nội dung báo cáo
-     đã điền sẵn. TODO: Quân cho email nhận báo cáo để điền vào REPORT_EMAIL
-     trong build.py (hiện để trống nên mailto mở ra chưa có người nhận). */
   const type = (document.querySelector('input[name="reportType"]:checked') || {}).value || "khac";
   const typeLabel = {sai: "Biển báo này sai", cu: "Thông tin mức phạt đã cũ", khac: "Lỗi khác"}[type] || "Lỗi khác";
   const detail = $("#reportDetail").value.trim();
   const code = $("#reportCode").textContent;
-  const subject = encodeURIComponent("Báo cáo sai sót biển " + code);
-  const body = encodeURIComponent(
-    "Biển: " + code + " — " + $("#reportName").textContent + "\n" +
-    "Loại lỗi: " + typeLabel + "\n" +
-    "Mô tả: " + (detail || "(không có)") + "\n" +
-    "Link: " + location.origin + "/bien/" + code.replace(/[^A-Za-z0-9]/g, "") + "/\n"
-  );
-  const to = (typeof REPORT_EMAIL !== "undefined" && REPORT_EMAIL) ? REPORT_EMAIL : "";
-  window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
-  $("#reportMailNote").hidden = false;
+  const note = $("#reportMailNote");
+  const btn = e.target.querySelector('button[type="submit"]');
+  let sent = false;
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/report", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({code: code, type: type, detail: detail})
+    });
+    if (!r.ok) throw new Error("api " + r.status);
+    sent = true;
+    note.textContent = "Đã gửi báo cáo. Cảm ơn bạn!";
+    note.hidden = false;
+  } catch (err) {
+    /* API chưa sẵn sàng (chưa cấu hình SMTP hoặc lỗi mạng): mở ứng dụng
+       email của người dùng với nội dung báo cáo đã điền sẵn. */
+    const subject = encodeURIComponent("Báo cáo sai sót biển " + code);
+    const body = encodeURIComponent(
+      "Biển: " + code + " — " + $("#reportName").textContent + "\n" +
+      "Loại lỗi: " + typeLabel + "\n" +
+      "Mô tả: " + (detail || "(không có)") + "\n" +
+      "Link: " + location.origin + "/bien/" + code.replace(/[^A-Za-z0-9]/g, "") + "/\n"
+    );
+    const to = (typeof REPORT_EMAIL !== "undefined" && REPORT_EMAIL) ? REPORT_EMAIL : "";
+    window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
+    note.textContent = "Đã mở ứng dụng email của bạn với nội dung báo cáo — nhấn Gửi trong email để hoàn tất.";
+    note.hidden = false;
+  } finally {
+    btn.disabled = sent;
+  }
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !reportBackdrop.hidden) { closeReport(); return; }
