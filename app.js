@@ -118,12 +118,12 @@ function vehicleKey(label) {
   if (/ô tô/i.test(l)) return "car";
   return "other";
 }
-const VEH_FILTERS = [["all", "Tất cả"], ["car", "🚘 Ô tô"], ["motorbike", "🛵 Xe máy"], ["bicycle", "🚲 Xe đạp"], ["pedestrian", "🚶‍♂️ Người đi bộ"]];
+const VEH_FILTERS = [["all", "", "Tất cả"], ["car", "🚘", "Ô tô"], ["motorbike", "🛵", "Xe máy"], ["bicycle", "🚲", "Xe đạp"], ["pedestrian", "🚶‍♂️", "Người đi bộ"]];
 function renderVehFilter() {
   const vf = $("#vehFilter");
   if (!vf) return;
-  vf.innerHTML = VEH_FILTERS.map(([k, label]) =>
-    '<button type="button" data-veh="' + k + '"' + (activeVeh === k ? ' class="active"' : "") + ' aria-pressed="' + (activeVeh === k) + '">' + label + "</button>"
+  vf.innerHTML = VEH_FILTERS.map(([k, icon, label]) =>
+    '<button type="button" data-veh="' + k + '"' + (activeVeh === k ? ' class="active"' : "") + ' aria-pressed="' + (activeVeh === k) + '">' + (icon ? '<span class="vi">' + icon + "</span>" : "") + label + "</button>"
   ).join("");
 }
 
@@ -142,7 +142,7 @@ function renderFines() {
       '<span class="fine-item-img">' + signImg(e.sign) + "</span>" +
       '<span class="fine-item-body"><span class="fine-item-code">' + esc(e.sign.code) + " · " + esc(e.sign.name) + "</span>" +
       '<span class="fine-item-behavior">' + esc(e.sign.behavior) + "</span>" +
-      '<span class="fine-item-amount">' + vehicleIcon(e.fine.label) + esc(e.fine.label) + ": " + esc(e.fine.amount) + "</span>" + points +
+      '<span class="fine-item-amount"><span class="vi">' + vehicleIcon(e.fine.label) + "</span>" + esc(e.fine.label) + ": " + esc(e.fine.amount) + "</span>" + points +
       '<span class="fine-item-cite">' + esc(e.fine.citation) + "</span></span></button>";
   }).join("");
   emptyMsg.hidden = list.length > 0;
