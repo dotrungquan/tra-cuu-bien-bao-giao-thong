@@ -54,9 +54,13 @@ img{max-width:100%}
 .road-line{height:14px;margin-top:22px;position:relative;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 16px,transparent 16px 32px);background-size:32px 3px;background-repeat:repeat-x;animation:road-move 1.4s linear infinite}
 @keyframes road-move{to{background-position:-32px 0}}
 .road-line::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--yellow)}
-.road-car-h{position:absolute;bottom:0;left:0;z-index:1;font-size:28px;line-height:1;transform:scaleX(-1);animation:drive-h 12s linear infinite}
-@keyframes drive-h{from{left:-48px}to{left:100%}}
-@media (prefers-reduced-motion:reduce){.header-art svg{animation:none}.road-line{animation:none}.road-car-h{animation:none;left:20%}}
+.road-veh{position:absolute;bottom:0;left:0;z-index:1;line-height:0;animation:drive-h linear infinite}
+.road-veh svg{display:block}
+.v-car{animation-duration:12s;z-index:2}
+.v-bike{animation-duration:12s;animation-delay:-4s;z-index:3}
+.v-truck{animation-duration:12s;animation-delay:-8s;z-index:1}
+@keyframes drive-h{from{left:-110px}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.header-art svg{animation:none}.road-line{animation:none}.road-veh{animation:none}.v-car{left:12%}.v-bike{left:45%}.v-truck{left:70%}}
 
 /* ---------- Toolbar (sticky) ---------- */
 .toolbar{position:sticky;top:0;z-index:40;background:var(--bg);padding:14px 0 6px;box-shadow:0 1px 0 var(--line)}
