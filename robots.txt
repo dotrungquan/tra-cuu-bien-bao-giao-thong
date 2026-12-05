@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tra-cuu-bien-bao-giao-thong.vercel.app/sitemap.xml

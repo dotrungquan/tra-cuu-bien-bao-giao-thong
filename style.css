@@ -5,6 +5,29 @@
   --line:#e5e7eb; --pink:#fdeeee; --pink2:#fdecea;
   --bg:#f3f5f7; --card:#ffffff;
 }
+[data-theme="dark"]{
+  --ink:#e8ecf1; --muted:#9aa7b8; --label:#7d8aa0;
+  --line:#26334a; --pink:#2b1f26; --pink2:#241a20;
+  --bg:#0b1220; --card:#131c2e; --red:#ef5350; --red-dark:#e57373;
+}
+[data-theme="dark"] #search{background:#131c2e;border-color:#33415e;color:var(--ink)}
+[data-theme="dark"] .suggest,[data-theme="dark"] .suggest button{background:#131c2e}
+[data-theme="dark"] .suggest button:hover,[data-theme="dark"] .suggest button.active{background:#1d2a44}
+[data-theme="dark"] .tab{background:#131c2e;border-color:#33415e}
+[data-theme="dark"] .tab.active{background:var(--navy);border-color:var(--navy)}
+[data-theme="dark"] .modal{background:#131c2e}
+[data-theme="dark"] .modal-close{background:#1d2a44;color:#c7d2e0}
+[data-theme="dark"] .modal-close:hover{background:#26334a}
+[data-theme="dark"] .modal-img,[data-theme="dark"] .fine-item-img{background:#0b1220}
+[data-theme="dark"] .img-missing{background:#0b1220}
+[data-theme="dark"] .fine-item,[data-theme="dark"] .group-caption{background:var(--card)}
+[data-theme="dark"] .gc-body p{color:var(--muted)}
+[data-theme="dark"] .share-btn,[data-theme="dark"] .report-btn{background:var(--card);border-color:#33415e;color:var(--ink)}
+[data-theme="dark"] .report-btn:hover{background:#1a2740}
+[data-theme="dark"] .report-option{border-color:#33415e}
+[data-theme="dark"] .report-modal textarea{background:#131c2e;border-color:#33415e;color:var(--ink)}
+[data-theme="dark"] .card:hover,[data-theme="dark"] .fine-item:hover{border-color:#33415e}
+[data-theme="dark"] .chip.active{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cc,var(--navy)),0 1px 3px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -96,6 +119,18 @@ img{max-width:100%}
 .fine-none{background:var(--pink);border-radius:12px;padding:11px 14px;margin-top:8px;font-size:15px;line-height:1.5}
 .modal-divider{border-top:1px dashed #c3ccd6;margin:16px 0 10px}
 .modal-cite{color:var(--muted);font-size:13px;line-height:1.5}
+.modal-static{margin:10px 0 0;font-size:13.5px}
+.modal-static a{color:var(--red);font-weight:700}
+
+/* ---------- Trang tĩnh từng biển (SEO) ---------- */
+.sign-page{max-width:720px;margin:0 auto;padding:24px 20px 40px}
+.sign-page .crumb{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.sign-page .crumb a{color:var(--red);font-weight:700}
+.sign-page .sign-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.sign-page .sign-card .modal-img{flex-basis:120px;width:120px;height:120px}
+.sign-page .sign-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.sign-page .sign-nav a{color:var(--red);font-weight:700;font-size:14px}
+.sign-page .open-app{display:block;text-align:center;margin-top:18px;background:var(--navy);color:#fff;font-weight:700;border-radius:12px;padding:12px;text-decoration:none}
 
 /* ---------- Footer ---------- */
 .site-footer{background:#081627;color:#fff;text-align:center}
@@ -109,6 +144,7 @@ img{max-width:100%}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
 .tab{flex:1;padding:9px 12px;border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
 .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab.theme-toggle{flex:0 0 46px;padding:9px 0;font-size:17px}
 
 /* ---------- Chú thích nhóm (kèm màu) ---------- */
 .group-caption{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px rgba(10,31,51,.07)}

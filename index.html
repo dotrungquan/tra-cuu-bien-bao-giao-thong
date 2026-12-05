@@ -28,6 +28,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Biển báo giao thông">
+<script>try{var __t=localStorage.getItem("bienbao-theme");if(__t){document.documentElement.setAttribute("data-theme",__t)}else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark")}}catch(__e){}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
@@ -83,6 +85,7 @@
     <div class="tabs" role="tablist" aria-label="Chế độ tra cứu">
       <button type="button" class="tab active" data-tab="signs" role="tab" aria-selected="true">Biển báo</button>
       <button type="button" class="tab" data-tab="fines" role="tab" aria-selected="false">Mức phạt theo lỗi</button>
+      <button type="button" class="tab theme-toggle" id="themeToggle" aria-label="Chế độ tối" title="Chế độ tối / sáng">🌙</button>
     </div>
     <div class="search-wrap">
       <input id="search" type="search" placeholder="Tìm theo mã biển (vd P.103a) hoặc tên biển&hellip;" autocomplete="off" aria-label="Tìm biển báo">
