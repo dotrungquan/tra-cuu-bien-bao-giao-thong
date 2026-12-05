@@ -52,9 +52,11 @@ img{max-width:100%}
 .header-art svg{position:relative;z-index:1;display:block;width:100%;height:auto;animation:art-float 6s ease-in-out infinite}
 @keyframes art-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .road-line{height:14px;margin-top:22px;position:relative;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 16px,transparent 16px 32px);background-size:32px 3px;background-repeat:repeat-x;animation:road-move 1.4s linear infinite}
-@keyframes road-move{to{background-position:32px 0}}
+@keyframes road-move{to{background-position:-32px 0}}
 .road-line::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--yellow)}
-@media (prefers-reduced-motion:reduce){.header-art svg{animation:none}.road-line{animation:none}}
+.road-car-h{position:absolute;bottom:0;left:0;z-index:1;font-size:28px;line-height:1;transform:scaleX(-1);animation:drive-h 12s linear infinite}
+@keyframes drive-h{from{left:-48px}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.header-art svg{animation:none}.road-line{animation:none}.road-car-h{animation:none;left:20%}}
 
 /* ---------- Toolbar (sticky) ---------- */
 .toolbar{position:sticky;top:0;z-index:40;background:var(--bg);padding:14px 0 6px;box-shadow:0 1px 0 var(--line)}
