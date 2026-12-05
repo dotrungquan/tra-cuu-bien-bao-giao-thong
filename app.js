@@ -162,7 +162,8 @@ function fineRowsHtml(s) {
   if (s.fines === "none") {
     return '<div class="fine-none">' + esc(s.behavior) + "</div>";
   }
-  return s.fines.map((f) => {
+  const head = '<div class="fine-head"><span>Loại phương tiện</span><span>Mức phạt</span><span>Căn cứ</span></div>';
+  const rows = s.fines.map((f) => {
     const amount = esc(f.amount) + (f.points ? ", trừ " + f.points + " điểm GPLX" : "");
     const icon = vehicleIcon(f.label);
     return '<div class="fine-row"><div class="fine-label">' + esc(f.label) +
@@ -170,6 +171,7 @@ function fineRowsHtml(s) {
       '<div class="fine-right"><div class="fine-amount">' + amount + '</div>' +
       '<div class="fine-cite">' + esc(f.citation) + "</div></div></div>";
   }).join("");
+  return '<div class="fine-table">' + head + rows + "</div>";
 }
 
 function signSlug(s) {
