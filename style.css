@@ -47,10 +47,11 @@ img{max-width:100%}
 .suggest .s-code{font-weight:700;color:var(--red);white-space:nowrap}
 .suggest .s-name{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
-.chip:hover{border-color:var(--cc,var(--navy))}
-.chip.active{background:var(--cc,var(--navy));border-color:var(--cc,var(--navy));color:var(--ct,#fff);font-weight:700}
-.chip .n{opacity:.75;font-size:12px;margin-left:4px}
+.chip{border:0;background:var(--cc,var(--navy));border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;color:#fff;box-shadow:0 1px 3px rgba(10,31,51,.18)}
+.chip:hover{filter:brightness(1.08)}
+.chip.active{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cc,var(--navy)),0 1px 3px rgba(10,31,51,.18)}
+.chip .n{background:rgba(0,0,0,.22);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800;margin-left:6px}
+.chip[data-group="all"] .n{background:rgba(255,255,255,.18)}
 .result-count{margin:8px 2px 0;font-size:13px;color:var(--muted)}
 
 /* ---------- Grid ---------- */
