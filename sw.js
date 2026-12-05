@@ -5,7 +5,7 @@ const SW_VERSION = "v1";
 const SHELL_CACHE = "bienbao-shell-" + SW_VERSION;
 const MEDIA_CACHE = "bienbao-media-" + SW_VERSION;
 const SHELL_FILES = [
-  "/", "/index.html", "/style.css?v=22", "/app.js", "/data.json",
+  "/", "/index.html", "/style.css?v=23", "/app.js", "/data.json",
   "/manifest.json", "/apple-touch-icon.png", "/icon-512.png", "/og-image.jpg",
 ];
 // Ảnh 284 biển (4,4 MB) cache trước để mở offline vẫn thấy đủ ảnh; âm thanh (42 MB)

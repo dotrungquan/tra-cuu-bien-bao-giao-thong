@@ -152,6 +152,7 @@ img{max-width:100%}
 .footer-brand{font-weight:700;letter-spacing:1px;font-size:14px}
 .footer-note{margin:16px auto 0;max-width:720px;font-size:12px;font-weight:400;line-height:1.6;color:#9fb3c8}
 .footer-updated{margin:8px auto 0;max-width:720px;font-size:12px;line-height:1.6;color:#7d93a8}
+.footer-updated a{color:#9fb3c8}
 
 /* ---------- Tabs: biển báo / mức phạt theo lỗi ---------- */
 .tabs{display:flex;gap:8px;margin-bottom:12px}
