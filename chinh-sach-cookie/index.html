@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách cookie | Tra cứu biển báo giao thông</title>
+<meta name="description" content="Trang tra cứu biển báo giao thông dùng cookie và lưu trữ trình duyệt nào, mục đích, thời hạn và cách rút đồng ý.">
+<link rel="canonical" href="https://tra-cuu-bien-bao-giao-thong.vercel.app/chinh-sach-cookie/">
+<link rel="icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a1f33">
+<script>try{var __t=localStorage.getItem("bienbao-theme");if(__t){document.documentElement.setAttribute("data-theme",__t)}else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark")}}catch(__e){}</script>
+<link rel="stylesheet" href="/style.css?v=32">
+</head>
+<body>
+<main class="policy-page">
+<p><a href="/">&larr; Về trang tra cứu</a></p>
+<h1>Chính sách cookie</h1>
+<p>Trang tra cứu biển báo giao thông là website phi thương mại do DOTRUNGQUAN.INFO phát triển. Chính sách này giải thích cookie và lưu trữ trình duyệt trang đang dùng, theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.</p>
+<h2>Lưu trữ thiết yếu</h2>
+<p>Các mục sau cần cho chức năng cơ bản của trang, không dùng để theo dõi quảng cáo:</p>
+<table><tr><th>Tên</th><th>Mục đích</th><th>Thời hạn</th></tr><tr><td>bienbao-theme (localStorage)</td><td>Nhớ lựa chọn chế độ sáng/tối của bạn</td><td>Đến khi bạn xóa dữ liệu trình duyệt</td></tr><tr><td>bienbao-cookie-consent (localStorage)</td><td>Lưu bằng chứng lựa chọn đồng ý/từ chối cookie của bạn kèm thời gian</td><td>Đồng ý: 12 tháng; từ chối: 1 tháng, sau đó trang hỏi lại</td></tr><tr><td>Bộ nhớ đệm PWA (service worker)</td><td>Lưu dữ liệu biển báo để tra cứu khi không có mạng</td><td>Đến khi có bản cập nhật hoặc bạn xóa dữ liệu trình duyệt</td></tr></table>
+<h2>Thống kê lượt truy cập — chỉ khi bạn đồng ý</h2>
+<p>Khi bạn bấm Đồng ý, trang nạp Vercel Analytics để đếm lượt truy cập và trang được xem ở dạng tổng hợp, giúp cải thiện nội dung. Khi bạn từ chối, công cụ này không được nạp. Trang không dùng cookie quảng cáo, không bán dữ liệu cá nhân.</p>
+<h2>Báo cáo sai sót</h2>
+<p>Chỉ khi bạn tự gửi biểu mẫu báo cáo, nội dung bạn nhập mới được gửi về hộp thư quản trị để xử lý. Trang không yêu cầu đăng ký tài khoản.</p>
+<h2>Rút đồng ý</h2>
+<p>Bạn đổi lựa chọn bất cứ lúc nào bằng mục Cài đặt cookie ở chân trang. Sau khi rút đồng ý, thống kê lượt truy cập sẽ không chạy ở các lần truy cập tiếp theo. Bạn cũng có thể xóa cookie và dữ liệu trang trong cài đặt trình duyệt.</p>
+<h2>Liên hệ</h2>
+<p>Thắc mắc về chính sách này, bạn liên hệ qua email <a href="mailto:dotrungquan.info@gmail.com">dotrungquan.info@gmail.com</a>.</p>
+</main>
+<footer class="site-footer"><div class="footer-road" aria-hidden="true"></div><div class="footer-inner"><p class="footer-cookie"><a href="/chinh-sach-cookie/">Chính sách cookie</a> &middot; <button type="button" class="cookie-settings-link" data-cookie-settings>Cài đặt cookie</button></p><p class="footer-credit">Phát triển bởi <a href="https://dotrungquan.info/">DOTRUNGQUAN.INFO</a> ❤️ Vì một cộng đồng giao thông an toàn.</p></div></footer>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Thông báo cookie" hidden>
+  <h2>Cookie trên trang này</h2>
+  <p>Trang dùng lưu trữ thiết yếu để nhớ chế độ sáng/tối và tra cứu ngoại tuyến. Thống kê lượt truy cập (Vercel Analytics) chỉ chạy khi bạn đồng ý. <a href="/chinh-sach-cookie/">Xem chi tiết</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-decline" id="cookieDecline">Từ chối</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Đồng ý</button>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = "bienbao-cookie-consent";
+  function read(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      var days = v.choice === "accepted" ? 365 : 30;
+      if (!v.at || Date.now() - v.at > days * 864e5) return null;
+      return v;
+    } catch (e) { return null; }
+  }
+  function loadAnalytics(){
+    if (document.querySelector('script[src="/_vercel/insights/script.js"]')) return;
+    var sc = document.createElement("script");
+    sc.defer = true;
+    sc.src = "/_vercel/insights/script.js";
+    document.head.appendChild(sc);
+  }
+  function save(choice){
+    try { localStorage.setItem(KEY, JSON.stringify({choice: choice, at: Date.now(), version: 1})); } catch (e) {}
+    document.getElementById("cookieBanner").hidden = true;
+    if (choice === "accepted") loadAnalytics();
+  }
+  var consent = read();
+  if (consent && consent.choice === "accepted") loadAnalytics();
+  if (!consent) document.getElementById("cookieBanner").hidden = false;
+  document.getElementById("cookieAccept").addEventListener("click", function(){ save("accepted"); });
+  document.getElementById("cookieDecline").addEventListener("click", function(){ save("declined"); });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var b = document.getElementById("cookieBanner");
+      b.hidden = false;
+      b.scrollIntoView({behavior: "smooth", block: "end"});
+    });
+  });
+})();
+</script>
+</body>
+</html>

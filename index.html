@@ -30,8 +30,7 @@
 <meta name="apple-mobile-web-app-title" content="Biển báo giao thông">
 <script>try{var __t=localStorage.getItem("bienbao-theme");if(__t){document.documentElement.setAttribute("data-theme",__t)}else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark")}}catch(__e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tra cứu biển báo giao thông","url":"https://tra-cuu-bien-bao-giao-thong.vercel.app/","inLanguage":"vi","potentialAction":{"@type":"SearchAction","target":"https://tra-cuu-bien-bao-giao-thong.vercel.app/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <header class="site-header">
@@ -128,6 +127,7 @@
     </div>
     <p class="footer-disclaimer">Nội dung chỉ mang tính tham khảo, văn bản chính thức xin xem tại Công báo.</p>
     <p class="footer-credit">Phát triển bởi <a href="https://dotrungquan.info/">DOTRUNGQUAN.INFO</a> ❤️ Vì một cộng đồng giao thông an toàn.</p>
+    <p class="footer-cookie"><a href="/chinh-sach-cookie/">Chính sách cookie</a> &middot; <button type="button" class="cookie-settings-link" data-cookie-settings>Cài đặt cookie</button></p>
   </div>
 </footer>
 
@@ -162,5 +162,52 @@
 </div>
 
 <script src="app.js"></script>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Thông báo cookie" hidden>
+  <h2>Cookie trên trang này</h2>
+  <p>Trang dùng lưu trữ thiết yếu để nhớ chế độ sáng/tối và tra cứu ngoại tuyến. Thống kê lượt truy cập (Vercel Analytics) chỉ chạy khi bạn đồng ý. <a href="/chinh-sach-cookie/">Xem chi tiết</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-decline" id="cookieDecline">Từ chối</button>
+    <button type="button" class="cookie-accept" id="cookieAccept">Đồng ý</button>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = "bienbao-cookie-consent";
+  function read(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      var days = v.choice === "accepted" ? 365 : 30;
+      if (!v.at || Date.now() - v.at > days * 864e5) return null;
+      return v;
+    } catch (e) { return null; }
+  }
+  function loadAnalytics(){
+    if (document.querySelector('script[src="/_vercel/insights/script.js"]')) return;
+    var sc = document.createElement("script");
+    sc.defer = true;
+    sc.src = "/_vercel/insights/script.js";
+    document.head.appendChild(sc);
+  }
+  function save(choice){
+    try { localStorage.setItem(KEY, JSON.stringify({choice: choice, at: Date.now(), version: 1})); } catch (e) {}
+    document.getElementById("cookieBanner").hidden = true;
+    if (choice === "accepted") loadAnalytics();
+  }
+  var consent = read();
+  if (consent && consent.choice === "accepted") loadAnalytics();
+  if (!consent) document.getElementById("cookieBanner").hidden = false;
+  document.getElementById("cookieAccept").addEventListener("click", function(){ save("accepted"); });
+  document.getElementById("cookieDecline").addEventListener("click", function(){ save("declined"); });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var b = document.getElementById("cookieBanner");
+      b.hidden = false;
+      b.scrollIntoView({behavior: "smooth", block: "end"});
+    });
+  });
+})();
+</script>
 </body>
 </html>
