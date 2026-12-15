@@ -164,7 +164,7 @@
 <script src="app.js"></script>
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Thông báo cookie" hidden>
   <h2>Cookie trên trang này</h2>
-  <p>Trang dùng lưu trữ thiết yếu để nhớ chế độ sáng/tối và tra cứu ngoại tuyến. Thống kê lượt truy cập (Vercel Analytics) chỉ chạy khi bạn đồng ý. <a href="/chinh-sach-cookie/">Xem chi tiết</a></p>
+  <p>Trang này không thu thập, không lưu trữ dữ liệu cá nhân của bạn và không dùng công cụ thống kê hay quảng cáo. Trang chỉ lưu trên chính thiết bị của bạn lựa chọn sáng/tối và dữ liệu biển báo để tra cứu ngoại tuyến. <a href="/chinh-sach-cookie/">Xem chi tiết</a></p>
   <div class="cookie-actions">
     <button type="button" class="cookie-decline" id="cookieDecline">Từ chối</button>
     <button type="button" class="cookie-accept" id="cookieAccept">Đồng ý</button>
@@ -183,20 +183,11 @@
       return v;
     } catch (e) { return null; }
   }
-  function loadAnalytics(){
-    if (document.querySelector('script[src="/_vercel/insights/script.js"]')) return;
-    var sc = document.createElement("script");
-    sc.defer = true;
-    sc.src = "/_vercel/insights/script.js";
-    document.head.appendChild(sc);
-  }
   function save(choice){
     try { localStorage.setItem(KEY, JSON.stringify({choice: choice, at: Date.now(), version: 1})); } catch (e) {}
     document.getElementById("cookieBanner").hidden = true;
-    if (choice === "accepted") loadAnalytics();
   }
   var consent = read();
-  if (consent && consent.choice === "accepted") loadAnalytics();
   if (!consent) document.getElementById("cookieBanner").hidden = false;
   document.getElementById("cookieAccept").addEventListener("click", function(){ save("accepted"); });
   document.getElementById("cookieDecline").addEventListener("click", function(){ save("declined"); });
