@@ -1,12 +1,12 @@
 // Service worker — cache app shell + ảnh/âm thanh để dùng offline sau lần mở đầu tiên.
 // Đổi SW_VERSION trong build.py khi sửa shell (index.html, app.js, data.json, style.css)
 // để mọi máy đã từng vào web cài bản cache mới.
-const SW_VERSION = "v4";
+const SW_VERSION = "v5";
 const SHELL_CACHE = "bienbao-shell-" + SW_VERSION;
 const MEDIA_CACHE = "bienbao-media-" + SW_VERSION;
 const SHELL_FILES = [
   "/", "/index.html", "/style.css?v=32", "/app.js", "/data.json",
-  "/manifest.json", "/apple-touch-icon.png", "/icon-512.png", "/og-image.jpg",
+  "/manifest.json", "/apple-touch-icon.png", "/icon-512.png", "/icon-192.png", "/favicon.ico", "/favicon-32.png", "/favicon.svg", "/og-image.jpg",
 ];
 // Ảnh 284 biển (4,4 MB) cache trước để mở offline vẫn thấy đủ ảnh; âm thanh (42 MB)
 // chỉ cache khi người dùng bấm nghe từng biển, tránh tải nặng ngay lần đầu.
